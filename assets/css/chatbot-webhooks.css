@@ -1,0 +1,356 @@
+/**
+ * Dual Chatbot - Webhook Forms Styles
+ * 
+ * @package DualChatbot
+ * @since 1.1.0
+ */
+
+/* ==========================================================================
+   Webhook Form Container
+   ========================================================================== */
+
+.dcb-webhook-form {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+}
+
+.dual-chatbot-theme-dark .dcb-webhook-form {
+  background: #2d3748;
+  color: #e2e8f0;
+}
+
+/* ==========================================================================
+   Form Header
+   ========================================================================== */
+
+.dcb-form-header {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.dual-chatbot-theme-dark .dcb-form-header {
+  border-bottom-color: #4a5568;
+}
+
+.dcb-form-header h4 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dual-chatbot-primary, #0066cc);
+}
+
+.dcb-form-header p {
+  margin: 0;
+  font-size: 14px;
+  color: #718096;
+}
+
+.dual-chatbot-theme-dark .dcb-form-header p {
+  color: #a0aec0;
+}
+
+/* ==========================================================================
+   Form Body
+   ========================================================================== */
+
+.dcb-form-body {
+  margin-bottom: 20px;
+}
+
+.dcb-form-group {
+  margin-bottom: 16px;
+}
+
+.dcb-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.dcb-form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+.dual-chatbot-theme-dark .dcb-form-group label {
+  color: #e2e8f0;
+}
+
+.dcb-required {
+  color: #e53e3e;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Form Inputs
+   ========================================================================== */
+
+.dcb-form-group input[type="text"],
+.dcb-form-group input[type="email"],
+.dcb-form-group input[type="number"],
+.dcb-form-group select,
+.dcb-form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2d3748;
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.dual-chatbot-theme-dark .dcb-form-group input,
+.dual-chatbot-theme-dark .dcb-form-group select,
+.dual-chatbot-theme-dark .dcb-form-group textarea {
+  color: #e2e8f0;
+  background-color: #1a202c;
+  border-color: #4a5568;
+}
+
+.dcb-form-group input:focus,
+.dcb-form-group select:focus,
+.dcb-form-group textarea:focus {
+  outline: none;
+  border-color: var(--dual-chatbot-primary, #0066cc);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.dcb-field-error {
+  border-color: #e53e3e !important;
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1) !important;
+}
+
+.dcb-form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.dcb-form-help {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #718096;
+}
+
+.dual-chatbot-theme-dark .dcb-form-help {
+  color: #a0aec0;
+}
+
+/* ==========================================================================
+   Form Actions
+   ========================================================================== */
+
+.dcb-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.dcb-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.dcb-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dcb-btn:active {
+  transform: translateY(0);
+}
+
+.dcb-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.dcb-btn-primary {
+  background-color: var(--dual-chatbot-primary, #0066cc);
+  color: #ffffff;
+}
+
+.dcb-btn-primary:hover:not(:disabled) {
+  background-color: var(--dual-chatbot-primary-dark, #0052a3);
+}
+
+.dcb-btn-cancel {
+  background-color: #e2e8f0;
+  color: #2d3748;
+}
+
+.dual-chatbot-theme-dark .dcb-btn-cancel {
+  background-color: #4a5568;
+  color: #e2e8f0;
+}
+
+.dcb-btn-cancel:hover:not(:disabled) {
+  background-color: #cbd5e0;
+}
+
+.dual-chatbot-theme-dark .dcb-btn-cancel:hover:not(:disabled) {
+  background-color: #5a6679;
+}
+
+/* ==========================================================================
+   Form Status Messages
+   ========================================================================== */
+
+.dcb-form-status {
+  margin-top: 15px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dcb-status-success {
+  background-color: #c6f6d5;
+  color: #22543d;
+  border-left: 4px solid #38a169;
+}
+
+.dual-chatbot-theme-dark .dcb-status-success {
+  background-color: #22543d;
+  color: #c6f6d5;
+}
+
+.dcb-status-error {
+  background-color: #fed7d7;
+  color: #742a2a;
+  border-left: 4px solid #e53e3e;
+}
+
+.dual-chatbot-theme-dark .dcb-status-error {
+  background-color: #742a2a;
+  color: #fed7d7;
+}
+
+/* ==========================================================================
+   Quick Reply Buttons
+   ========================================================================== */
+
+.dcb-quick-replies {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.dcb-quick-reply-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dual-chatbot-primary, #0066cc);
+  background-color: #ffffff;
+  border: 2px solid var(--dual-chatbot-primary, #0066cc);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.dual-chatbot-theme-dark .dcb-quick-reply-btn {
+  background-color: #2d3748;
+  color: #63b3ed;
+  border-color: #63b3ed;
+}
+
+.dcb-quick-reply-btn:hover {
+  background-color: var(--dual-chatbot-primary, #0066cc);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dual-chatbot-theme-dark .dcb-quick-reply-btn:hover {
+  background-color: #63b3ed;
+  color: #2d3748;
+}
+
+.dcb-quick-reply-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .dcb-webhook-form {
+    padding: 16px;
+  }
+  
+  .dcb-form-header h4 {
+    font-size: 16px;
+  }
+  
+  .dcb-form-actions {
+    flex-direction: column;
+  }
+  
+  .dcb-btn {
+    width: 100%;
+  }
+  
+  .dcb-quick-replies {
+    flex-direction: column;
+  }
+  
+  .dcb-quick-reply-btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+.dcb-btn:focus-visible,
+.dcb-quick-reply-btn:focus-visible,
+.dcb-form-group input:focus-visible,
+.dcb-form-group select:focus-visible,
+.dcb-form-group textarea:focus-visible {
+  outline: 3px solid var(--dual-chatbot-primary, #0066cc);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .dcb-webhook-form {
+    border: 2px solid currentColor;
+  }
+  
+  .dcb-btn,
+  .dcb-quick-reply-btn {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .dcb-btn,
+  .dcb-quick-reply-btn,
+  .dcb-form-group input,
+  .dcb-form-group select,
+  .dcb-form-group textarea {
+    transition: none;
+  }
+}

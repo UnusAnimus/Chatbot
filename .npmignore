@@ -1,0 +1,13 @@
+node_modules
+tests
+.github
+.vscode
+*.config.*
+*.lock
+*.map
+rollup.config.js
+assets/js/src
+scripts
+package.json
+composer.*
+

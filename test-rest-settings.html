@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test REST API Settings</title>
+</head>
+<body>
+    <h1>Test Custom Instructions REST API</h1>
+    <div id="output"></div>
+    
+    <script>
+    const output = document.getElementById('output');
+    
+    // Test 1: GET settings
+    output.innerHTML += '<h2>Test 1: GET /wp/v2/settings</h2>';
+    fetch('/wordpress/wp-json/wp/v2/settings', {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(r => r.json())
+    .then(data => {
+        output.innerHTML += '<pre>Response: ' + JSON.stringify(data, null, 2) + '</pre>';
+        output.innerHTML += '<p>Has dual_chatbot_custom_instructions: ' + data.hasOwnProperty('dual_chatbot_custom_instructions') + '</p>';
+        
+        // Test 2: POST settings
+        output.innerHTML += '<h2>Test 2: POST /wp/v2/settings</h2>';
+        return fetch('/wordpress/wp-json/wp/v2/settings', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-WP-Nonce': document.cookie.match(/wordpress_[a-f0-9]+/)?.[0]?.split('=')[1] || ''
+            },
+            body: JSON.stringify({
+                dual_chatbot_custom_instructions: 'TEST FROM REST API ' + new Date().toISOString()
+            })
+        });
+    })
+    .then(r => r.json())
+    .then(data => {
+        output.innerHTML += '<pre>POST Response: ' + JSON.stringify(data, null, 2) + '</pre>';
+    })
+    .catch(err => {
+        output.innerHTML += '<p style="color: red;">ERROR: ' + err.message + '</p>';
+    });
+    </script>
+</body>
+</html>

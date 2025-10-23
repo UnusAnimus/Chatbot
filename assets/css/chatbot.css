@@ -1,0 +1,2290 @@
+/* === Chatbot Plugin: ChatGPT-Look & Förderverband-Branding === */
+:root {
+  /* A11y: global focus variable */
+  --dcb-focus: var(--dual-chatbot-primary, #10a37f);
+  
+  /* Admin-provided / Theme control */
+  --dual-chatbot-theme: light;                /* light | dark */
+  --dual-chatbot-primary: #10a37f;            /* main accent - ChatGPT green */
+  --your-primary-color: #10a37f;              /* legacy alias */
+  --dual-chatbot-icon-color: currentColor;    /* optional override via inline style */
+  
+  /* Light defaults (derived) - ChatGPT-inspired */
+  --dual-chatbot-surface: #ffffff;
+  --dual-chatbot-surface-alt: #f7f7f8;
+  --dual-chatbot-text: #000000;
+  --dual-chatbot-muted: #565668; /* AAA contrast 7:1 on white */
+  
+  /* Components (derived) - ChatGPT-like colors */
+  --dual-chatbot-secondary: #f7f7f8;
+  --dual-chatbot-bot-bg: #f7f7f8;
+  --dual-chatbot-user-bg: #f7f7f8;
+  --dual-chatbot-text-muted: #565668; /* AAA contrast 7:1 */
+  --dual-chatbot-sidebar-bg: #202123;
+  --dual-chatbot-sidebar-text: #ffffff;
+  --dual-chatbot-main-bg: #ffffff;
+  --dual-chatbot-new-chat-btn-bg: #f7f7f8;
+  --dual-chatbot-send-btn-bg: var(--dual-chatbot-primary);
+  
+  /* Layout */
+  --dual-chatbot-mini-width: 360px;
+  --dual-chatbot-mini-height: 520px;
+  --dual-chatbot-sidebar-width-desktop: 300px;
+  --dcb-rail-width: 36px;
+  /* Centered conversation column width (ChatGPT-like) */
+  /* Responsive: max 760px, otherwise ~92vw on small screens */
+  --dual-chatbot-chat-width: min(760px, 92vw);
+  /* ChatGPT-like user bubble colors */
+  /* Bubble color follows the sidebar's primary accent */
+  --dual-chatbot-user-bubble-bg: var(--dual-chatbot-primary);
+  --dual-chatbot-user-bubble-text: #ffffff; /* White text on colored background */
+  /* Bot message text color (explicit for clarity) */
+  --dual-chatbot-bot-text: #15315a; /* Dark blue-gray for light mode */
+  /* Max width of the user bubble relative to the chat column */
+  --dual-chatbot-user-bubble-max: 70%;
+  
+  /* Responsive bubble size */
+  --dual-chatbot-bubble-size: 64px;
+  
+  /* Modern scrollbar tokens (light defaults) */
+  --dual-chatbot-scrollbar-track: rgba(0,0,0,.04);
+  --dual-chatbot-scrollbar-thumb: rgba(0,0,0,.18);
+  --dual-chatbot-scrollbar-thumb-hover: rgba(0,0,0,.28);
+
+  --dual-chatbot-sidebar-toggle-icon-color: #ffffff;
+  
+  /* Border colors for light mode - subtle like ChatGPT */
+  --dual-chatbot-border: rgba(0,0,0,.1);
+  --dual-chatbot-border-subtle: rgba(0,0,0,.06);
+  
+  /* Z-Index System (consistent hierarchy) */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-notification: 800;
+  --z-chatbot-widget: 999998; /* Below modal but above most content */
+  --z-chatbot-fullscreen: 999999; /* Highest layer */
+  
+  /* Vector icons for message actions (CSS masks) */
+  --dual-icon-copy: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M16 1H6C4.34 1 3 2.34 3 4v10h2V4c0-1.1.9-2 2-2h9V1zm3 4H9c-1.66 0-3 1.34-3 3v11c0 1.66 1.34 3 3 3h10c1.66 0 3-1.34 3-3V8c0-1.66-1.34-3-3-3zm1 14c0 .55-.45 1-1 1H9c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h10c.55 0 1 .45 1 1v11z"/></svg>');
+  /* Modern refresh/regenerate (rounded outline) */
+  --dual-icon-regen: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="%23000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15A9 9 0 0 1 5.64 18.36L1 14"/></g></svg>');
+  --dual-icon-edit: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>');
+  --dual-icon-del: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M6 19c0 1.1.9 2 2 2h8a2 2 0 002-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>');
+  --dual-icon-search: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="%23000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></g></svg>');
+  --dual-icon-plus: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>');
+  /* Modern rounded outline thumbs (Feather-style, round caps/joins) */
+  --dual-icon-up: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="%23000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>');
+  --dual-icon-down: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="%23000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>');
+  
+  /* Icon masks for header controls */
+  --dual-chatbot-close-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M18.3 5.71 12 12.01 5.7 5.7 4.29 7.11 10.59 13.41 4.29 19.71 5.7 21.12 12 14.83 18.3 21.12 19.71 19.71 13.41 13.41 19.71 7.11z"/></svg>');
+  --dual-chatbot-collapse-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M14.7 6.3 9 12l5.7 5.7 1.4-1.4L11.8 12l4.3-4.3z"/></svg>');
+  --dual-chatbot-expand-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M9.3 6.3 15 12l-5.7 5.7-1.4-1.4L12.2 12 7.9 7.7z"/></svg>');
+  --dual-chatbot-cancel-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M18.3 5.71 12 12.01 5.7 5.7 4.29 7.11 10.59 13.41 4.29 19.71 5.7 21.12 12 14.83 18.3 21.12 19.71 19.71 13.41 13.41 19.71 7.11z"/></svg>');
+  --dual-chatbot-check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M9 16.2 4.8 12 3.4 13.4 9 19 21 7 19.6 5.6z"/></svg>');
+}
+
+/* === Reduced Motion Support (Accessibility) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Keep essential transforms for layout but remove timing */
+  .dual-chatbot-typing-dot {
+    animation: none;
+  }
+}
+
+/* === High Contrast Mode Support === */
+@media (prefers-contrast: more) {
+  :root {
+    --dual-chatbot-muted: #333333; /* Even darker for maximum contrast */
+    --dual-chatbot-text-muted: #333333;
+  }
+}
+
+
+
+/* Globale, einheitliche Fokusdarstellung */
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible,
+.dual-chatbot-send:focus-visible,
+.dual-chatbot-microphone:focus-visible,
+.dual-chatbot-sidebar-toggle:focus-visible,
+.dual-chatbot-menu-trigger:focus-visible,
+.dual-chatbot-chip[tabindex]:focus-visible,
+.dual-chatbot-list-item[tabindex]:focus-visible {
+  outline: 2px solid var(--dcb-focus);
+  outline-offset: 2px;
+}
+
+/* Chat-Input & primäre Controls dürfen einen Tick prominenter sein */
+.dual-chatbot-input:focus-visible,
+.dual-chatbot-send:focus-visible,
+.dual-chatbot-sidebar-toggle:focus-visible {
+  outline-width: 3px;
+}
+
+/* Fallbacks & Barrierefreiheits-Edgecases */
+@media (prefers-contrast: more) {
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Windows High Contrast / Forced Colors */
+@media (forced-colors: active) {
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}
+
+/* Large Screens (≥1920px) - Optimierte Chat-Width */
+@media (min-width: 1920px) {
+  /* Smaller bubble on mobile */
+  .dual-chatbot-icon {
+    width: 52px !important;
+    height: 52px !important;
+    bottom: 16px;
+  }
+  
+  .dual-chatbot-icon.left {
+    left: 16px;
+  }
+  
+  .dual-chatbot-icon.right {
+    right: 16px;
+  }
+  
+  /* Smaller popup on mobile */
+  .dual-chatbot-fullscreen {
+    padding: 0;
+  }
+  
+  /* Optimize input area for mobile keyboards */
+  .dual-chatbot-input-wrapper {
+    padding: 8px 10px; /* Kompakter vertikal, luftig horizontal */
+  }
+  
+  .dual-chatbot-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  /* Touch-optimized message action buttons */
+  .dual-msg-actions .dual-msg-btn {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+  }
+  
+  /* Kompaktere Messages auf kleinen Screens */
+  .dual-chatbot-message {
+    margin-bottom: 10px; /* Statt 14px */
+  }
+  
+  /* Chat-Width responsive optimieren */
+  .dual-chatbot-main-chat {
+    padding: 14px 12px 12px; /* Weniger Padding für mehr Platz */
+  }
+  
+  /* Sidebar-Toggle: Mindestens 44px Touch-Target */
+  .dual-chatbot-profile .dual-chatbot-sidebar-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    padding: 10px; /* Icon darin wird zentriert */
+  }
+}
+
+/* Landscape-Modus auf Phones - Kompakter Header/Footer */
+@media (max-height: 450px) and (orientation: landscape) {
+  .dual-chatbot-main-header,
+  .dual-chatbot-header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  
+  .dual-chatbot-input-wrapper {
+    padding: 4px 8px; /* Extra kompakt */
+  }
+  
+  .dual-chatbot-main-footer,
+  .dual-chatbot-footer {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* Skip Link for Keyboard Navigation (A11y) */
+.dual-chatbot-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--dual-chatbot-primary, #10a37f);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 1000000;
+  transition: top 0.2s ease;
+}
+
+.dual-chatbot-skip-link:focus {
+  top: 0;
+}
+
+
+
+/* WebKit-based browsers */
+/* Scrollbar nur auf Desktop-Geräten (hover: hover = Maus vorhanden) */
+@media (hover: hover) {
+  .dual-chatbot-main-chat::-webkit-scrollbar,
+  .dual-chatbot-sidebar-list::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Auf Touch-Geräten Scrollbar ausblenden */
+@media (hover: none) {
+  .dual-chatbot-main-chat::-webkit-scrollbar,
+  .dual-chatbot-sidebar-list::-webkit-scrollbar {
+    display: none;
+    width: 0;
+  }
+}
+.dual-chatbot-main-chat::-webkit-scrollbar-track,
+.dual-chatbot-sidebar-list::-webkit-scrollbar-track {
+  background: transparent; /* let container bg shine through */
+}
+.dual-chatbot-main-chat::-webkit-scrollbar-thumb,
+.dual-chatbot-sidebar-list::-webkit-scrollbar-thumb {
+  background-color: var(--dual-chatbot-scrollbar-thumb);
+  border-radius: 999px;
+  border: 3px solid transparent; /* creates slim pill */
+  background-clip: content-box;
+}
+.dual-chatbot-main-chat::-webkit-scrollbar-thumb:hover,
+.dual-chatbot-sidebar-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dual-chatbot-scrollbar-thumb-hover);
+}
+.dual-chatbot-main-chat::-webkit-scrollbar-corner,
+.dual-chatbot-sidebar-list::-webkit-scrollbar-corner { background: transparent; }
+
+/* ===== Fullscreen Advisor Chatbot ===== */
+.dual-chatbot-fullscreen {
+  position: fixed;
+  z-index: var(--z-chatbot-fullscreen, 999999);
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  --sidebar-width: 290px;
+  background: var(--dual-chatbot-main-bg, #fff);
+  font-family: 'Inter', Arial, sans-serif;
+  box-shadow: 0 6px 32px rgba(40,60,100,.20);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+/* ===== Sidebar / Sessions ===== */
+.dual-chatbot-sidebar {
+  width: var(--sidebar-width, 290px);
+  flex: 0 0 var(--sidebar-width, 290px); /* fixed width: don't shrink/grow */
+  min-width: 240px; /* Reduced from 290px for better mobile compatibility */
+  position: relative;
+  background: var(--dual-chatbot-sidebar-bg, #202738);
+  color: var(--dual-chatbot-sidebar-text, #fff);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-right: 1.5px solid var(--dual-chatbot-border-subtle, rgba(255,255,255,0.1));
+}
+
+.dual-chatbot-sidebar-header {
+  font-weight: 600;
+  font-size: 1.12rem;
+  padding: 16px 20px 12px 24px;
+  letter-spacing: .01em;
+  border-bottom: 1px solid var(--dual-chatbot-border-subtle);
+  background: var(--dual-chatbot-sidebar-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dual-chatbot-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 16px 24px;
+  border-bottom: 1px solid color-mix(in srgb, var(--dual-chatbot-sidebar-text, #fff) 12%, var(--dual-chatbot-sidebar-bg, #202738));
+  background: transparent;
+  color: var(--dual-chatbot-sidebar-text, #fff);
+}
+.dual-chatbot-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.dual-chatbot-profile img {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 1.5px solid #b2c1e6;
+}
+.dual-chatbot-profile span {
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--dual-chatbot-sidebar-text, #fff);
+}
+
+/* Sidebar toggle positioned in profile (ChatGPT-style) */
+.dual-chatbot-profile .dual-chatbot-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--dual-chatbot-sidebar-toggle-icon-color, #fff);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  transition: background .2s ease, box-shadow .2s ease;
+  flex-shrink: 0;
+}
+
+.dual-chatbot-profile .dual-chatbot-sidebar-toggle:hover {
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+
+.dual-chatbot-sidebar-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  flex: 1 1 auto; /* Take available space */
+  min-height: 0; /* Important for flex shrinking */
+  overflow-y: auto; /* Scroll when content exceeds height */
+  overflow-x: hidden;
+  /* Firefox scrollbar - merged from earlier duplicate */
+  scrollbar-width: thin;
+  scrollbar-color: var(--dual-chatbot-scrollbar-thumb) transparent;
+}
+
+.dual-chatbot-session-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid color-mix(in srgb, var(--dual-chatbot-sidebar-text, #fff) 8%, var(--dual-chatbot-sidebar-bg, #202738));
+  transition: all .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Icon vor Conversation Title - moderne SVG-Maske */
+.dual-chatbot-session-item::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  opacity: 0.6;
+  transition: all .2s ease;
+  flex-shrink: 0;
+  background: var(--dual-chatbot-sidebar-text);
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>') no-repeat center/contain;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>') no-repeat center/contain;
+}
+
+.dual-chatbot-session-item:hover::before {
+  opacity: 0.9;
+  transform: scale(1.1);
+}
+
+.dual-chatbot-session-item.active::before {
+  opacity: 1;
+  background: var(--dual-chatbot-primary);
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>') no-repeat center/contain;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>') no-repeat center/contain;
+}
+
+.dual-chatbot-session-item:hover {
+  background: linear-gradient(90deg, 
+    color-mix(in srgb, var(--dual-chatbot-primary) 15%, var(--dual-chatbot-sidebar-bg)) 0%,
+    color-mix(in srgb, var(--dual-chatbot-sidebar-text, #fff) 10%, var(--dual-chatbot-sidebar-bg, #202738)) 100%
+  );
+  padding-left: 24px;
+}
+
+.dual-chatbot-session-item.active {
+  background: linear-gradient(90deg, 
+    color-mix(in srgb, var(--dual-chatbot-primary) 25%, var(--dual-chatbot-sidebar-bg)) 0%,
+    color-mix(in srgb, var(--dual-chatbot-sidebar-text, #fff) 15%, var(--dual-chatbot-sidebar-bg, #202738)) 100%
+  );
+  border-left: 3px solid var(--dual-chatbot-primary);
+  padding-left: 21px;
+}
+.dual-chatbot-session-title {
+  flex: 1 1 auto;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--dual-chatbot-sidebar-text, #fff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+.dual-chatbot-session-item.active .dual-chatbot-session-title {
+  font-weight: 600;
+}
+
+/* Timestamp für Sessions */
+.dual-chatbot-session-timestamp {
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--dual-chatbot-sidebar-text) 50%, transparent);
+  margin-left: auto;
+  padding-left: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dual-chatbot-rename-input {
+  flex: 1 1 auto;
+  font-size: 1rem;
+  padding: 4px 8px;
+  border: 1.5px solid var(--dual-chatbot-primary, #b4c8ff);
+  border-radius: 7px;
+  background: var(--dual-chatbot-sidebar-bg, #202738);
+  color: var(--dual-chatbot-sidebar-text, #fff);
+}
+
+.dual-chatbot-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  padding: 0; border: none;
+  background: transparent;
+  color: var(--dcb-fg, #bbcedf);
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 7px;
+  transition: all .2s ease;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.dual-chatbot-session-item:hover .dual-chatbot-delete-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+.dual-chatbot-delete-btn::before {
+  content: '';
+  width: 22px; height: 22px;
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--dual-icon-del) no-repeat center / contain;
+  mask: var(--dual-icon-del) no-repeat center / contain;
+}
+.dual-chatbot-delete-btn:hover { 
+  background: color-mix(in srgb, var(--dual-chatbot-sidebar-text, #fff) 8%, var(--dual-chatbot-sidebar-bg, #202738)); 
+  color: var(--dual-chatbot-sidebar-text, #fff); 
+}
+
+/* Minimal styles for the rename (edit) icon-only button */
+.dual-chatbot-rename-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  padding: 0; border: none;
+  background: transparent;
+  color: var(--dual-chatbot-sidebar-text, #ffffff);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .2s ease;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.dual-chatbot-session-item:hover .dual-chatbot-rename-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+.dual-chatbot-rename-btn:hover { 
+  background: color-mix(in srgb, var(--dual-chatbot-sidebar-text, #fff) 8%, var(--dual-chatbot-sidebar-bg, #202738)); 
+}
+.dual-chatbot-rename-btn:focus-visible {
+  outline: 2px solid var(--dcb-focus, var(--dual-chatbot-primary, #6366f1)); 
+  outline-offset: 2px;
+}
+/* Rename mask icon */
+.dual-chatbot-rename-btn .dual-chatbot-icon-mask{
+  width: 22px; height: 22px;
+  -webkit-mask-image: var(--dual-icon-edit);
+  mask-image: var(--dual-icon-edit);
+}
+
+/* During inline rename, hide action buttons so input can take full width */
+.dual-chatbot-session-item.is-renaming .dual-chatbot-rename-btn,
+.dual-chatbot-session-item.is-renaming .dual-chatbot-delete-btn {
+  display: none;
+}
+
+.dual-chatbot-new-chat-btn {
+  margin: 16px 16px 10px 16px;
+  background: var(--dual-chatbot-primary, #10a37f);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: .97rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, opacity .2s ease;
+}
+.dual-chatbot-new-chat-btn:hover { 
+  background: color-mix(in srgb, var(--dual-chatbot-primary, #10a37f) 90%, #000);
+}
+.dual-chatbot-new-chat-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Main Advisor Area ===== */
+.dual-chatbot-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* allow main to shrink instead of sidebar */
+  background: var(--dual-chatbot-main-bg, #fff);
+}
+
+.dual-chatbot-main-header {
+  position: sticky;
+  top: 0;
+  z-index: 11;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font-size: 1.09rem;
+  font-weight: 600;
+  padding: 18px 22px 14px 32px;
+  background: var(--dual-chatbot-secondary);
+  color: var(--dual-chatbot-text);
+  border-bottom: 1.5px solid var(--dual-chatbot-border);
+  letter-spacing: .01em;
+}
+
+/* Reset default margins on the title */
+.dual-chatbot-header-title {
+  margin: 0;
+  color: var(--dual-chatbot-text);
+  flex: 1 1 auto;
+  min-width: 0; /* Allow text truncation if needed */
+}
+
+.dual-chatbot-controls button {
+  background: none;
+  border: none;
+  color: var(--dual-chatbot-muted);
+  font-size: 1.26rem;
+  margin-left: 10px;
+  cursor: pointer;
+  border-radius: 7px;
+  transition: background .15s;
+}
+.dual-chatbot-controls button:hover { 
+  background: color-mix(in srgb, var(--dual-chatbot-primary) 20%, transparent); 
+  color: var(--dual-chatbot-primary); 
+}
+
+/* Minimized state: show only header area of fullscreen view */
+/* (Removed global minimize of fullscreen) */
+
+.dual-chatbot-main-chat {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 28px 28px 12px 32px;
+  background: var(--dual-chatbot-main-bg, #fff);
+  /* Center a single column like ChatGPT */
+  display: grid;
+  grid-template-columns: minmax(0, var(--dual-chatbot-chat-width));
+  justify-content: center;
+  align-content: start; /* prevent rows stretching to container height */
+  align-items: start;   /* ensure items size to content */
+  grid-auto-rows: max-content; /* each row wraps its content height */
+  overscroll-behavior: contain; /* don't bubble scroll to page */
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--dual-chatbot-scrollbar-thumb) transparent;
+}
+
+/* Hide scrollbar when there are no messages */
+.dual-chatbot-main-chat:empty {
+  overflow: hidden;
+}
+
+/* Base message: no bubble by default; alignment handled per-sender */
+.dual-chatbot-message {
+  margin-bottom: 14px;
+  max-width: 100%;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: anywhere; /* ensure long unbroken strings wrap */
+  /* Preserve spaces from streamed chunks; keep line breaks */
+  white-space: pre-wrap;
+  box-shadow: none;
+  /* Merged from duplicate at line 509 */
+  transition: background .12s ease, box-shadow .12s ease; 
+  border-radius:12px; 
+  display:grid; 
+  grid-auto-rows:max-content;
+}
+/* Typing indicator message (no bubble, centered in flow without layout shifts) */
+.dual-chatbot-typing { background: transparent; padding: 0; }
+.dual-typing { display: inline-flex; align-items: center; gap: 6px; height: 22px; min-width: 48px; }
+.dual-typing-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .35; transform: scale(.66); animation: dual-typing-wave 1.2s ease-in-out infinite; }
+.dual-typing-dot:nth-child(2) { animation-delay: .15s; }
+.dual-typing-dot:nth-child(3) { animation-delay: .30s; }
+@keyframes dual-typing-wave { 0%, 80%, 100% { opacity:.35; transform: scale(.66); } 40% { opacity:1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .dual-typing-dot { animation-duration: 2.0s; opacity: .55; } }
+/* User: speech bubble on the right */
+/* Place user bubble inside so actions can sit outside below */
+.dual-chatbot-user { 
+  justify-self: end; 
+  align-self: start; 
+  display: inline-block;
+  background: var(--dual-chatbot-user-bubble-bg);
+  color: var(--dual-chatbot-user-bubble-text, #fff);
+  padding: 10px 14px;
+  border-radius: 16px;
+  box-shadow: 0 2px 7px rgba(70, 120, 190, .10);
+  width: fit-content;
+  max-width: 85%; /* ChatGPT-style: flexible width up to 85% */
+  /* Text wrapping: only break when absolutely necessary */
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  white-space: pre-wrap;
+}
+
+/* Bot: plain text on the left, no bubble background */
+.dual-chatbot-bot {
+  justify-self: start;
+  align-self: start;
+  background: transparent;
+  color: var(--dual-chatbot-bot-text, var(--dual-chatbot-text, #15315a));
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: block; /* take the full column width like ChatGPT */
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Streaming typing indicator */
+/* Hide typing cursor (ChatGPT-style minimal) */
+.dual-chatbot-message.is-typing::after{ content: none !important; display:none !important; animation:none !important; }
+@keyframes dual-blink { 50% { opacity: .1; } }
+
+/* Message actions */
+.dual-msg-actions{ display:flex; gap:6px; opacity:1; transition:opacity .15s ease; margin-top:6px; }
+.dual-chatbot-bot .dual-msg-actions{ justify-self: start; }
+.dual-chatbot-user .dual-msg-actions{ justify-self: end; }
+.dual-msg-actions .dual-msg-btn{ position:relative; width:28px; height:28px; border:none; background:transparent; color:inherit; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer; line-height:1; opacity:.85; }
+.dual-msg-actions .dual-msg-btn::before{ content:''; width:16px; height:16px; background-color: currentColor; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; }
+.dual-msg-btn.icon-copy::before{ -webkit-mask-image: var(--dual-icon-copy); mask-image: var(--dual-icon-copy); }
+.dual-msg-btn.icon-regen::before{ -webkit-mask-image: var(--dual-icon-regen); mask-image: var(--dual-icon-regen); }
+.dual-msg-btn.icon-edit::before{ -webkit-mask-image: var(--dual-icon-edit); mask-image: var(--dual-icon-edit); }
+.dual-msg-btn.icon-del::before{ -webkit-mask-image: var(--dual-icon-del); mask-image: var(--dual-icon-del); }
+.dual-msg-btn.icon-up::before{ -webkit-mask-image: var(--dual-icon-up); mask-image: var(--dual-icon-up); }
+.dual-msg-btn.icon-down::before{ -webkit-mask-image: var(--dual-icon-down); mask-image: var(--dual-icon-down); }
+.dual-msg-actions .dual-msg-btn{ color: var(--dual-chatbot-icon-color); }
+.dual-msg-actions .dual-msg-btn:hover{ 
+  background: color-mix(in srgb, var(--dual-chatbot-text) 8%, transparent); 
+  opacity:1; 
+}
+
+/* tooltips on action buttons */
+.dual-msg-actions .dual-msg-btn[data-tip]:hover::after{
+  content: attr(data-tip);
+  position:absolute; top: calc(100% + 6px); left:50%; transform:translateX(-50%);
+  background: var(--dual-chatbot-text); 
+  color: var(--dual-chatbot-main-bg); 
+  padding:4px 6px; border-radius:6px; font-size:.75rem; white-space:nowrap; pointer-events:none;
+  opacity: 0.9;
+}
+
+/* Code block UI */
+.dual-codeblock{ position:relative; padding-top:28px; }
+.dual-codeblock .dual-code-copy{ 
+  position:absolute; top:4px; right:6px; border:none; 
+  background: color-mix(in srgb, var(--dual-chatbot-text) 8%, transparent); 
+  color: var(--dual-chatbot-icon-color); 
+  width:28px; height:24px; border-radius:6px; cursor:pointer; 
+  display:inline-flex; align-items:center; justify-content:center; 
+}
+.dual-codeblock .dual-code-copy::before{ content:''; width:16px; height:16px; background-color: currentColor; -webkit-mask-image: var(--dual-icon-copy); mask-image: var(--dual-icon-copy); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; }
+.dual-codeblock .dual-code-copy[data-tip]:hover::after{ 
+  content: attr(data-tip); position:absolute; top: calc(100% + 6px); right:0; 
+  background: var(--dual-chatbot-text); 
+  color: var(--dual-chatbot-main-bg); 
+  padding:3px 6px; border-radius:6px; font-size:.72rem; white-space:nowrap; 
+  opacity: 0.9;
+}
+.dual-codeblock .dual-code-copy:hover{ filter:brightness(.95); }
+.dual-codeblock .dual-code-lang{ position:absolute; top:4px; left:8px; font-size:.78rem; opacity:.8; }
+
+/* Disable hover background on messages for a cleaner look */
+.dual-chatbot-bot:hover{ background: transparent; }
+body.dual-chatbot-theme-dark .dual-chatbot-bot:hover{ background: transparent; }
+.dual-chatbot-user:hover{ filter: none; }
+
+/* Edit textarea */
+.dual-edit-text{ 
+  width:100%; min-height:64px; padding:8px; 
+  border-radius:8px; 
+  border:1px solid var(--dual-chatbot-border); 
+  background:transparent; 
+  color:inherit; 
+}
+
+/* Footer-Layout fixieren - Merged minimal ChatGPT style */
+.dual-chatbot-main-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: transparent;
+  border-top: none;
+  justify-content: center; /* center input to match chat width */
+}
+
+.dual-chatbot-input {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  max-height: 160px;        /* für optionales Auto-Grow */
+  line-height: 1.5;          /* Proportional wie Nachrichten - WYSIWYG */
+  padding: 10px 14px;
+  border: 1px solid var(--dual-chatbot-border-subtle);
+  border-radius: 10px;
+  box-sizing: border-box;
+  resize: none;              /* User-Resize aus */
+  overflow-y: hidden;        /* Scrollbar standardmäßig aus */
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+  /* Typography and theming - merged from line ~1269 */
+  font-family: inherit;
+  font-size: 1.04rem; /* align with .dual-chatbot-message */
+  color: var(--dual-chatbot-text); 
+  background: transparent;
+  caret-color: currentColor;
+}
+.dual-chatbot-input::-webkit-scrollbar { display: none; } /* WebKit */
+.dual-chatbot-input:focus {
+  outline: 2px solid var(--dual-chatbot-primary);
+  outline-offset: 0;
+  border-color: var(--dual-chatbot-primary);     /* nur Farbe ändern, nicht Breite */
+}
+.dual-chatbot-input::placeholder{ 
+  color: var(--dual-chatbot-muted); 
+  opacity: .7; 
+}
+
+/* Gemeinsamer Icon-Button */
+.dual-chatbot-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 120ms ease, opacity 120ms ease;
+}
+.dual-chatbot-icon-btn img {
+  width: 22px;
+  height: 22px;
+  display: block;
+  pointer-events: none;
+}
+
+.dual-chatbot-icon-btn:hover,
+.dual-chatbot-icon-btn:focus-visible {
+  box-shadow: 0 0 6px color-mix(in srgb, var(--dual-chatbot-primary) 35%, transparent);
+  outline: 2px solid var(--dcb-focus);
+  outline-offset: 2px;
+}
+
+
+/* Senden-Button: fester Frame, kein Hover-Reflow */
+.dual-chatbot-send {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  padding: 0;
+  background: transparent !important;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  /* Animation ohne Reflow */
+  transition: transform 120ms ease, opacity 120ms ease;
+  will-change: transform;
+
+  /* jegliche Hover-Hintergründe aushebeln */
+  box-shadow: none !important;
+  margin: 0;
+}
+
+/* Kein visueller Hover (neutral) */
+.dual-chatbot-send:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1;
+}
+
+/* Klickgefühl beim Drücken (Maus/Tap) */
+.dual-chatbot-send:active {
+  transform: scale(0.96);
+}
+
+/* Während „Senden“ läuft (per JS gesetzt) */
+.dual-chatbot-send.is-sending {
+  transform: scale(0.94);
+  opacity: 0.9; /* subtil, kein Layout-Shift */
+}
+
+/* Icon im Button stabil halten */
+.dual-chatbot-send img,
+.dual-chatbot-send svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  pointer-events: none; /* Klicks gehen an den Button */
+}
+
+/* ===== Mikrofon Button & Aufnahme-Timer ===== */
+
+/* Mikrofon */
+.dual-chatbot-microphone {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent !important;
+  padding: 0;
+  margin: 0;
+  width: 44px;
+  height: 44px;
+  line-height: 1;
+  border-radius: 999px;
+  touch-action: manipulation;
+}
+/* Größe des Icons */
+.dual-chatbot-microphone img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+
+
+/* === Timer & Aufnahme-Feedback === (hidden/dead code) */
+.dual-chatbot-record-timer {
+  display:none !important; 
+  visibility:hidden; 
+  width:0; height:0; 
+  margin:0; padding:0; border:0;
+}
+
+.dual-chatbot-microphone.recording {
+  background: transparent !important;
+  color: inherit;
+  animation: pulse-mic 1.1s infinite;
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--dual-chatbot-primary, #e04a2f) 30%, transparent);
+}
+
+@keyframes pulse-mic {
+  0%   { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--dual-chatbot-primary, #e04a2f) 15%, transparent); }
+  50%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--dual-chatbot-primary, #e04a2f) 20%, transparent); }
+  100% { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--dual-chatbot-primary, #e04a2f) 15%, transparent); }
+}
+
+/* ===== Websuche Toggle ===== */
+.dual-chatbot-websearch-toggle {
+  background: #e5eefd; /* fallback */
+  background: color-mix(in srgb, var(--dual-chatbot-primary) 15%, white);
+  color: var(--dual-chatbot-primary);
+  border: none;
+  border-radius: 9px;
+  padding: 7px 13px;
+  font-size: 1.08rem;
+  margin-right: 8px;
+  margin-left: 2px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background .14s, color .14s;
+}
+.dual-chatbot-websearch-toggle.active {
+  background: var(--dual-chatbot-primary);
+  color: #fff;
+}
+
+.dual-chatbot-recording-indicator {
+  font-size: .98rem;
+  color: var(--dual-chatbot-text, #2a4085);
+  margin-left: 10px;
+  font-weight: bold;
+}
+
+body.dual-chatbot-theme-dark .dual-chatbot-recording-indicator {
+  color: var(--dual-chatbot-text, #ffffff);
+}
+
+
+
+/* ===== Icon Launcher ===== */
+.dual-chatbot-container {
+  position: fixed;
+  z-index: 99999;
+  right: calc(32px + env(safe-area-inset-right));
+  bottom: calc(30px + env(safe-area-inset-bottom));
+}
+.dual-chatbot-icon {
+  background: var(--dual-chatbot-icon) no-repeat center/contain;
+  width: 64px;
+  height: 64px;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  transition: transform .15s ease;
+  padding: 0;
+  position: relative;
+}
+.dual-chatbot-icon:hover {
+  transform: scale(1.05);
+}
+
+/* Icon color recoloring approach using SVG filters */
+/* Filter removed - icon displays without overlay */
+
+/* ===== Popup FAQ Style ===== */
+.dual-chatbot-popup {
+    display: flex;
+    flex-direction: column;
+    /* Robust, viewport-tied sizing on desktop */
+    width: min(92vw, var(--dual-chatbot-mini-width, 360px));
+    height: min(85vh, var(--dual-chatbot-mini-height, 520px));
+    max-height: 90vh;
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    z-index: 99999;
+    background: var(--dual-chatbot-main-bg);
+    border-radius: 16px;
+    /* Modern shadow - more prominent like admin preview */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+body.dual-chatbot-theme-dark .dual-chatbot-popup {
+    background: var(--dual-chatbot-main-bg);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.7), 0 0 1px rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.dual-chatbot-chat-area {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 14px 4px 14px;
+    background: var(--dual-chatbot-main-bg);
+    /* Center a single column like ChatGPT */
+    display: grid;
+    grid-template-columns: minmax(0, var(--dual-chatbot-chat-width));
+    justify-content: center;
+    align-content: start;
+    align-items: start;
+    grid-auto-rows: max-content;
+    overscroll-behavior: contain;
+    /* Firefox scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--dual-chatbot-scrollbar-thumb) transparent;
+}
+
+body.dual-chatbot-theme-dark .dual-chatbot-chat-area {
+    background: var(--dual-chatbot-main-bg);
+}
+
+/* Hide scrollbar in FAQ popup when empty */
+.dual-chatbot-chat-area:empty { overflow: hidden; }
+
+.dual-chatbot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.11rem;
+  font-weight: 600;
+  padding: 15px 22px 13px 18px;
+  border-bottom: none;
+  /* Modern: Use primary color for header background (like admin preview) */
+  background: var(--dual-chatbot-primary, #10a37f);
+  color: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+
+body.dual-chatbot-theme-dark .dual-chatbot-header {
+  /* Dark mode: also use primary color */
+  background: var(--dual-chatbot-primary, #10a37f);
+  color: #ffffff;
+  border-bottom: none;
+}
+
+.dual-chatbot-close-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.18rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 7px;
+  transition: background .13s, color .13s;
+  padding: 3px 10px;
+}
+
+.dual-chatbot-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+body.dual-chatbot-theme-dark .dual-chatbot-close-btn {
+  color: var(--dual-chatbot-muted);
+}
+
+body.dual-chatbot-theme-dark .dual-chatbot-close-btn:hover {
+  background: color-mix(in srgb, var(--dual-chatbot-primary) 20%, transparent);
+  color: var(--dual-chatbot-text);
+}
+
+/* Fixiertes Eingabefeld im FAQ Popup */
+.dual-chatbot-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    background: var(--dual-chatbot-secondary);
+    border-top: 1px solid var(--dual-chatbot-border-subtle);
+}
+
+body.dual-chatbot-theme-dark .dual-chatbot-footer {
+    background: var(--dual-chatbot-secondary);
+    border-top-color: var(--dual-chatbot-border-subtle);
+}
+
+.dual-chatbot-search-wrapper {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 16px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+/* Such-Icon (CSS Mask) */
+.dual-chatbot-search-wrapper::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  background: var(--dual-chatbot-sidebar-text);
+  opacity: 0.5;
+  -webkit-mask: var(--dual-icon-search) no-repeat center/contain;
+  mask: var(--dual-icon-search) no-repeat center/contain;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  z-index: 1;
+}
+
+.dual-chatbot-search:focus ~ .dual-chatbot-search-wrapper::before,
+.dual-chatbot-search-wrapper:has(.dual-chatbot-search:focus)::before {
+  opacity: 1;
+}
+
+.dual-chatbot-search {
+  flex: 1 1 auto;
+  width: 100%;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--dual-chatbot-sidebar-text) 8%, var(--dual-chatbot-sidebar-bg));
+  color: var(--dual-chatbot-sidebar-text);
+  border: 1px solid var(--dual-chatbot-border-subtle);
+  border-radius: 10px;
+  padding: 10px 16px 10px 40px;
+  font-size: 0.95rem;
+  transition: all .2s ease;
+}
+
+.dual-chatbot-search::placeholder {
+  color: color-mix(in srgb, var(--dual-chatbot-sidebar-text) 50%, transparent);
+}
+
+.dual-chatbot-search:focus {
+  background: color-mix(in srgb, var(--dual-chatbot-sidebar-text) 12%, var(--dual-chatbot-sidebar-bg));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dual-chatbot-primary) 30%, transparent);
+  outline: none;
+  border-color: var(--dual-chatbot-primary);
+}
+
+/* removed dual-chatbot-search-icon (deprecated) */
+
+@media (max-width: 600px) {
+    .dual-chatbot-popup {
+        width: 96vw;
+        right: 2vw;
+        left: 2vw;
+        bottom: 2vw;
+        min-width: unset;
+    }
+}
+
+/* ===== Recolorable SVG icon masks (send/mic) ===== */
+/* Base mask element */
+.dual-chatbot-icon-mask {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+/* Send icon mask uses CSS var for URL + color */
+.dual-chatbot-send .dual-chatbot-icon-mask {
+  -webkit-mask-image: var(--dual-chatbot-send-icon);
+  mask-image: var(--dual-chatbot-send-icon);
+  background-color: var(--dual-chatbot-icon-color, var(--dual-chatbot-send-icon-color, currentColor));
+}
+/* Microphone icon mask override size and variables */
+.dual-chatbot-microphone .dual-chatbot-icon-mask {
+  width: 20px;
+  height: 20px;
+  -webkit-mask-image: var(--dual-chatbot-mic-icon);
+  mask-image: var(--dual-chatbot-mic-icon);
+  background-color: var(--dual-chatbot-icon-color, var(--dual-chatbot-mic-icon-color, currentColor));
+}
+
+
+
+/* Force light/dark via body class */
+body.dual-chatbot-theme-light {
+  --dual-chatbot-surface: #ffffff;
+  --dual-chatbot-surface-alt: #f7f7f8;
+  --dual-chatbot-text: #000000;
+  --dual-chatbot-muted: #6e6e80;
+  --dual-chatbot-secondary: #f7f7f8;
+  --dual-chatbot-main-bg: var(--dual-chatbot-surface);
+  --dual-chatbot-sidebar-bg: #202123;
+  --dual-chatbot-sidebar-text: #ffffff;
+  --dual-chatbot-bot-bg: #f7f7f8;
+  --dual-chatbot-user-bg: #f7f7f8;
+  --dual-chatbot-new-chat-btn-bg: #f7f7f8;
+  /* Icons black in light mode */
+  --dual-chatbot-icon-color: #000000;
+  /* Border colors for light mode */
+  --dual-chatbot-border: rgba(0,0,0,.1);
+  --dual-chatbot-border-subtle: rgba(0,0,0,.06);
+}
+body.dual-chatbot-theme-dark {
+  /* ChatGPT dark theme colors */
+  --dual-chatbot-surface: #343541;
+  --dual-chatbot-surface-alt: #444654;
+  --dual-chatbot-text: #ececf1; /* Light gray text */
+  --dual-chatbot-muted: #9ca3af;
+  --dual-chatbot-secondary: #2a2b32;
+  --dual-chatbot-main-bg: #343541;
+  --dual-chatbot-sidebar-bg: #202123;
+  --dual-chatbot-sidebar-text: #ffffff;
+  --dual-chatbot-bot-bg: #444654;
+  --dual-chatbot-user-bg: #343541;
+  --dual-chatbot-new-chat-btn-bg: #444654;
+  /* User bubble colors for dark mode - ensure high contrast */
+  --dual-chatbot-user-bubble-bg: var(--dual-chatbot-primary, #10a37f);
+  --dual-chatbot-user-bubble-text: #ffffff; /* White text on primary color */
+  /* Bot message text color (explicit for dark mode) */
+  --dual-chatbot-bot-text: #ececf1; /* Light gray for readability */
+  /* Ensure icon masks are white when dark is forced */
+  --dual-chatbot-icon-color: #ffffff;
+  /* Dark scrollbar tokens */
+  --dual-chatbot-scrollbar-track: rgba(255,255,255,.04);
+  --dual-chatbot-scrollbar-thumb: rgba(255,255,255,.16);
+  --dual-chatbot-scrollbar-thumb-hover: rgba(255,255,255,.24);
+  /* Border colors for dark mode */
+  --dual-chatbot-border: rgba(255,255,255,.1);
+  --dual-chatbot-border-subtle: rgba(255,255,255,.06);
+}
+
+/* Unified header control buttons using CSS masks */
+.dual-chatbot-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--dual-chatbot-text, var(--dual-text, #222));
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .15s ease;
+}
+.dual-chatbot-close::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask-image: var(--dual-chatbot-close-icon); 
+  mask-image: var(--dual-chatbot-close-icon);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.dual-chatbot-close:hover { background: color-mix(in srgb, var(--dual-primary, #10a37f) 20%, transparent); }
+
+/* Sidebar toggle is positioned in main header via JavaScript */
+.dual-chatbot-sidebar-toggle:focus-visible {
+  outline: 3px solid var(--dcb-focus);
+  outline-offset: 2px;
+}
+.dual-chatbot-sidebar-toggle:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+.dual-chatbot-sidebar-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  transition: transform .2s ease;
+}
+.dual-chatbot-sidebar-toggle-icon svg {
+  width: 100%;
+  height: 100%;
+}
+/* Sidebar toggle positioning handled via main header */
+/* Desktop minimized state handled in @media (min-width: 801px) */
+/* Mobile minimized state handled in @media (max-width: 800px) */
+/* Icon flip already handled above at line ~934 */
+
+/* Mobile-only sidebar open button */
+.dcb-mobile-open-sidebar {
+  display: none; /* Hidden by default */
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .2s ease, box-shadow .2s ease;
+  flex-shrink: 0; /* Don't shrink button */
+}
+
+.dcb-mobile-open-sidebar:hover {
+  background: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dcb-mobile-open-sidebar:active {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.dcb-mobile-open-sidebar:focus-visible {
+  outline: 3px solid var(--dcb-focus);
+  outline-offset: 2px;
+}
+
+.dcb-mobile-open-sidebar .dual-chatbot-icon-mask {
+  width: 22px;
+  height: 22px;
+  background: var(--dual-chatbot-icon-color, currentColor);
+  -webkit-mask: var(--dual-chatbot-expand-icon) no-repeat center/22px 22px;
+  mask: var(--dual-chatbot-expand-icon) no-repeat center/22px 22px;
+}
+
+body.dual-chatbot-theme-dark .dcb-mobile-open-sidebar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.dual-chatbot-theme-dark .dcb-mobile-open-sidebar:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+body.dual-chatbot-theme-dark .dcb-mobile-open-sidebar:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== Desktop: Push Layout ===== */
+@media (min-width: 801px) {
+  /* Desktop uses push layout with flex */
+  .dual-chatbot-fullscreen {
+    display: flex;
+  }
+  
+  /* Sidebar with transition on transform for slide effect */
+  .dual-chatbot-sidebar {
+    width: var(--dual-chatbot-sidebar-width-desktop);
+    flex: 0 0 var(--dual-chatbot-sidebar-width-desktop);
+    min-width: var(--dual-chatbot-sidebar-width-desktop);
+    transition: transform .2s ease;
+    overflow: auto;
+  }
+  
+  /* Main area takes remaining space */
+  .dual-chatbot-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 0;
+    transition: margin-left .2s ease;
+  }
+  
+  /* When minimized, sidebar slides out via transform, main moves to rail edge */
+  .dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-sidebar {
+    transform: translateX(calc(-1 * var(--dual-chatbot-sidebar-width-desktop)));
+  }
+  
+  .dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-main {
+    margin-left: calc(-1 * var(--dual-chatbot-sidebar-width-desktop) + var(--dcb-rail-width));
+  }
+  
+  .dual-chatbot-minimized .dual-chatbot-sidebar * {
+    pointer-events: none; /* keine "toten" Klickflächen */
+  }
+  
+  /* Hide most sidebar content when minimized, except profile */
+  .dual-chatbot-minimized .dual-chatbot-sidebar-header,
+  .dual-chatbot-minimized .dual-chatbot-search-wrapper,
+  .dual-chatbot-minimized .dual-chatbot-new-chat-btn,
+  .dual-chatbot-minimized .dual-chatbot-sidebar-list {
+    display: none;
+  }
+  
+  /* Disable backdrop on desktop */
+  .dual-chatbot-backdrop {
+    display: none !important;
+    pointer-events: none !important;
+  }
+  
+  /* Hide rail on desktop when not minimized */
+  .dual-chatbot-fullscreen:not(.dual-chatbot-minimized) .dual-chatbot-sidebar-rail {
+    display: none !important;
+  }
+}
+
+/* ===== Mobile: Advisor Sidebar Slide-Over with Backdrop ===== */
+@media (max-width: 800px) {
+  /* ========================================
+     REBUILT SIDEBAR: Simple, Clean, Working
+     Complete rebuild with minimal complexity
+     ======================================== */
+  
+  /* Fullscreen container */
+  .dual-chatbot-fullscreen {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    /* REMOVED: overflow: hidden - was clipping fixed sidebar! */
+  }
+
+  /* Sidebar: Fixed positioning, full height, slide from left */
+  .dual-chatbot-fullscreen .dual-chatbot-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 85vw;
+    max-width: 320px;
+    height: 100%; /* Simple 100% height of viewport */
+    max-height: none; /* Override any earlier max-height rules */
+    background: var(--dual-chatbot-sidebar-bg, #202738);
+    z-index: 9999;
+    transform: translateX(-100%); /* Hidden by default - offscreen left */
+    transition: transform 0.3s ease;
+    overflow-y: auto; /* Allow scrolling if content is long */
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    
+    /* Safe area padding */
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  
+  /* Sidebar header: additional safe-area padding for notched devices */
+  .dual-chatbot-fullscreen .dual-chatbot-sidebar-header {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-left: calc(24px + env(safe-area-inset-left, 0px));
+    padding-right: calc(20px + env(safe-area-inset-right, 0px));
+  }
+  
+  /* Sidebar list: safe-area padding at bottom */
+  .dual-chatbot-fullscreen .dual-chatbot-sidebar-list {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    flex: 1 1 0; /* Force flex basis to 0 for proper height calculation */
+  }
+  
+  /* Show sidebar when open */
+  .dual-chatbot-fullscreen.sidebar-open .dual-chatbot-sidebar {
+    transform: translateX(0); /* Slide in from left */
+  }
+  
+  /* Backdrop: Dark overlay behind sidebar */
+  .dual-chatbot-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998; /* Below sidebar, above main content */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  
+  /* Show backdrop when sidebar is open */
+  .dual-chatbot-fullscreen.sidebar-open .dual-chatbot-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  /* Mobile toggle button: Show when sidebar is closed */
+  .dcb-mobile-open-sidebar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(0, 0, 0, 0.05);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .dcb-mobile-open-sidebar:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Hide toggle button when sidebar is open */
+  .dual-chatbot-fullscreen.sidebar-open .dcb-mobile-open-sidebar {
+    display: none !important;
+  }
+  
+  /* ======================================== */
+
+  /* Main area takes full space on mobile */
+  .dual-chatbot-main {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+    z-index: 1;
+    padding-top: env(safe-area-inset-top, 0px);
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* Header should be sticky and respect safe areas */
+  .dual-chatbot-main-header {
+    position: sticky;
+    top: 0;
+    padding-top: 8px;
+    padding-left: calc(16px + env(safe-area-inset-left, 0px));
+    padding-right: calc(16px + env(safe-area-inset-right, 0px));
+    padding-bottom: 14px;
+    z-index: 101;
+    background: var(--dual-chatbot-secondary);
+    border-bottom: 1.5px solid var(--dual-chatbot-border);
+    /* Flexbox layout: toggle button | title | close button */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  
+  /* Title should take available space and not be covered */
+  .dual-chatbot-main-header .dual-chatbot-header-title {
+    flex: 1 1 auto;
+    min-width: 0; /* Allow text to be truncated if necessary */
+    margin: 0 8px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  
+  /* Controls should be on the right and not shrink */
+  .dual-chatbot-main-header .dual-chatbot-controls {
+    flex-shrink: 0;
+  }
+
+  /* Chat area should scroll properly */
+  .dual-chatbot-main-chat {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Footer with input should respect safe areas */
+  .dual-chatbot-main-footer {
+    flex: 0 0 auto;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(16px + env(safe-area-inset-left, 0px));
+    padding-right: calc(16px + env(safe-area-inset-right, 0px));
+    background: var(--dual-chatbot-main-bg, #fff);
+  }
+
+  body.dual-chatbot-theme-dark .dual-chatbot-main-footer {
+    background: var(--dual-chatbot-main-bg);
+  }
+
+  /* Hide rail on mobile - it's never used */
+  .dual-chatbot-sidebar-rail {
+    display: none !important;
+  }
+
+  /* === DIAGNOSTIC: All sidebar-related rules disabled === */
+
+  /* FAQ Popup mobile: convert to fullscreen */
+  .dual-chatbot-popup {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important; /* Dynamic Viewport Height berücksichtigt Browser-UI */
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+  }
+
+  /* FAQ header should respect safe areas */
+  .dual-chatbot-header {
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    padding-left: calc(18px + env(safe-area-inset-left, 0px));
+    padding-right: calc(22px + env(safe-area-inset-right, 0px));
+  }
+
+  /* FAQ footer should respect safe areas */
+  .dual-chatbot-footer {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); /* Mehr Platz für Home-Indicator */
+    padding-left: calc(14px + env(safe-area-inset-left, 0px));
+    padding-right: calc(14px + env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Explicit fallback: in dark theme, also set button color to white
+   so currentColor-based masks render white regardless of variable precedence */
+body.dual-chatbot-theme-dark .dual-chatbot-send,
+body.dual-chatbot-theme-dark .dual-chatbot-microphone {
+  color: #ffffff;
+}
+
+/* Light theme explicit: ensure currentColor is black for icon masks */
+body.dual-chatbot-theme-light .dual-chatbot-send,
+body.dual-chatbot-theme-light .dual-chatbot-microphone {
+  color: #000000;
+}
+
+
+
+.dual-chatbot-microphone:focus-visible{ outline:2px solid var(--dcb-focus); outline-offset:2px; }
+
+
+/* === Dark theme: sidebar toggle refinements ===
+   Provide higher contrast arrow + stronger depth */
+body.dual-chatbot-theme-dark .dual-chatbot-sidebar-toggle {
+  --dual-chatbot-sidebar-toggle-icon-color: #0b1524;
+  border: 1px solid rgba(0,0,0,.18);
+  box-shadow: 0 3px 16px rgba(0,0,0,.35);
+}
+body.dual-chatbot-theme-dark .dual-chatbot-sidebar-toggle:hover {
+  box-shadow: 0 5px 20px rgba(0,0,0,.4);
+}
+body.dual-chatbot-theme-dark .dual-chatbot-sidebar-toggle:focus-visible {
+  outline-color: color-mix(in srgb, var(--dual-chatbot-primary, #ffc23d) 60%, transparent);
+}
+
+/* === Recording action UI (preview + cancel + accept) === */
+.dual-chatbot-record-actions{
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+.dual-chatbot-record-preview{
+  max-width: 320px;
+  display: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: .95rem;
+  line-height: 1.2;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--dual-chatbot-secondary);
+  color: var(--dual-chatbot-text, #222);
+  border: 1px solid rgba(0,0,0,.08);
+}
+.dual-chatbot-record-btn{
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.dual-chatbot-record-btn:hover{ background: color-mix(in srgb, var(--dual-chatbot-primary, #10a37f) 18%, transparent); }
+.dual-chatbot-record-btn::before{
+  content: '';
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+}
+.dual-chatbot-record-cancel{ color:#e04a2f; }
+.dual-chatbot-record-cancel::before{ -webkit-mask-image: var(--dual-chatbot-cancel-icon); mask-image: var(--dual-chatbot-cancel-icon); }
+.dual-chatbot-record-accept{ color:#2fbf71; }
+.dual-chatbot-record-accept::before{ -webkit-mask-image: var(--dual-chatbot-check-icon); mask-image: var(--dual-chatbot-check-icon); }
+
+/* Dark theme preview chip tuning */
+body.dual-chatbot-theme-dark .dual-chatbot-record-preview{
+  background: color-mix(in srgb, #ffffff 6%, var(--dual-chatbot-secondary, #2a2a2a));
+  border-color: rgba(255,255,255,.08);
+  color: var(--dual-chatbot-text, #f5f5f5);
+}
+
+/* === ChatGPT-like Input Pill === */
+.dual-chatbot-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: var(--dual-chatbot-chat-width, 720px);
+  margin: 0 auto;
+  padding: 5px 10px;
+  border-radius: 24px; /* modern rounded */
+  background: color-mix(in srgb, var(--dual-chatbot-secondary) 70%, var(--dual-chatbot-main-bg));
+  border: 1px solid var(--dual-chatbot-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dual-chatbot-input-wrapper:focus-within{
+  border-color: var(--dual-chatbot-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08),
+              0 0 0 3px color-mix(in srgb, var(--dual-chatbot-primary) 12%, transparent);
+  transform: translateY(-1px);
+}
+body.dual-chatbot-theme-dark .dual-chatbot-input-wrapper{
+  background: color-mix(in srgb, #ffffff 6%, var(--dual-chatbot-secondary));
+  border-color: var(--dual-chatbot-border-subtle);
+  box-shadow: 0 2px 12px rgba(0,0,0,.45);
+}
+body.dual-chatbot-theme-dark .dual-chatbot-input-wrapper:focus-within{
+  border-color: color-mix(in srgb, var(--dual-chatbot-primary) 60%, transparent);
+  box-shadow: 0 6px 18px rgba(0,0,0,.55);
+}
+
+/* Input inside pill: flat, transparent, modern compact */
+.dual-chatbot-input-wrapper .dual-chatbot-input{
+  flex: 1 1 auto;
+  height: 40px;
+  min-height: 40px;
+  /* Allow multiline growth up to ~220px, then scroll internally */
+  max-height: 220px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  /* Inherit color and typography from parent .dual-chatbot-input rules */
+  color: var(--dual-chatbot-text); 
+  caret-color: var(--dual-chatbot-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.dual-chatbot-input-wrapper .dual-chatbot-input:focus{ border: none; }
+body.dual-chatbot-theme-dark .dual-chatbot-input-wrapper .dual-chatbot-input { color: var(--dual-chatbot-text); }
+
+/* Icons in pill: modern compact size */
+.dual-chatbot-input-wrapper .dual-chatbot-microphone,
+.dual-chatbot-input-wrapper .dual-chatbot-send{
+  width: 32px;
+  height: 32px;
+}
+
+/* Microphone button: explizite Icon-Farbe */
+.dual-chatbot-input-wrapper .dual-chatbot-microphone {
+  position: relative;
+  color: var(--dual-chatbot-icon-color);
+}
+
+/* Microphone icon mask: background-color explizit setzen */
+.dual-chatbot-input-wrapper .dual-chatbot-microphone .dual-chatbot-icon-mask {
+  background-color: var(--dual-chatbot-icon-color, currentColor);
+  position: relative;
+  z-index: 1;
+}
+
+/* Send button: explizite Icon-Farbe */
+.dual-chatbot-input-wrapper .dual-chatbot-send{ 
+  position: relative; 
+  color: var(--dual-chatbot-icon-color); 
+}
+
+.dual-chatbot-input-wrapper .dual-chatbot-send::after{ 
+  content: none !important; 
+  display: none !important; 
+}
+
+/* Send icon mask: background-color explizit setzen */
+.dual-chatbot-input-wrapper .dual-chatbot-send .dual-chatbot-icon-mask{ 
+  background-color: var(--dual-chatbot-icon-color, currentColor);
+  position: relative; 
+  z-index: 1; 
+}
+
+/* Theme icon colors are inherited from body.dual-chatbot-theme-* definitions above */
+/* No need for .dual-chatbot-input-wrapper specific overrides - currentColor cascades correctly */
+
+/* Inline editor inside a message (user edit) */
+.dual-inline-edit{
+  width:100%;
+  max-width:var(--dual-chatbot-chat-width, 760px);
+  margin:6px 0;
+  /* Edit field as a clean card, not a full pill */
+  border-radius: 16px;
+  padding: 10px 14px; /* slightly more padding than default wrapper */
+  position: relative; /* allow top-right X placement */
+  padding-right: 52px; /* reserve space for cancel icon hit-area */
+  transition: max-width .22s ease, padding .22s ease;
+}
+.dual-chatbot-user.is-editing .dual-inline-edit{
+  /* make edit bubble a bit wider than normal (user bubble ~70%) */
+  max-width: min(var(--dual-chatbot-chat-width, 760px), calc(var(--dual-chatbot-user-bubble-max, 70%) + 10%));
+  /* add a touch more inner space while editing */
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+@media (max-width: 680px){
+  /* on small screens do not force wider than the column */
+  .dual-chatbot-user.is-editing .dual-inline-edit{
+    max-width: var(--dual-chatbot-chat-width, 760px);
+  }
+}
+/* Icon-only cancel inside edit wrapper */
+.msg-edit-cancel{
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  /* Use theme icon color token: white in dark, black in light */
+  color: var(--dual-chatbot-icon-color, currentColor);
+  cursor: pointer;
+  z-index: 3;
+  transition: background .15s ease, transform .12s ease, opacity .12s ease;
+}
+.msg-edit-cancel::before{
+  content: '';
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask-image: var(--dual-chatbot-cancel-icon);
+  mask-image: var(--dual-chatbot-cancel-icon);
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.msg-edit-cancel:hover{ 
+  opacity: 1; 
+  background: color-mix(in srgb, var(--dual-chatbot-text) 8%, transparent); 
+}
+.msg-edit-cancel:active{ transform: scale(0.96); }
+.msg-edit-cancel:focus-visible{ outline: 2px solid var(--dual-chatbot-primary, #10a37f); outline-offset: 2px; }
+/* Tooltip on cancel icon */
+.msg-edit-cancel[data-tip]:hover::after{
+  content: attr(data-tip);
+  position:absolute; top: calc(100% + 6px); right: 0;
+  background: var(--dual-chatbot-text); 
+  color: var(--dual-chatbot-main-bg); 
+  padding:4px 6px; border-radius:6px; font-size:.75rem; white-space:nowrap; pointer-events:none;
+  opacity: 0.9;
+}
+.dual-inline-edit:focus-within{
+  /* Make focus ring a touch clearer in edit mode */
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--dual-chatbot-text) 20%, transparent);
+}
+.dual-chatbot-cancel{ 
+  background: transparent; border: none; 
+  color: inherit; opacity:.75; padding: 6px 10px; 
+  border-radius:8px; cursor:pointer; 
+}
+.dual-chatbot-cancel:hover{ 
+  opacity: 1; 
+  background: color-mix(in srgb, var(--dual-chatbot-text) 8%, transparent); 
+}
+
+/* ===== Rail (Desktop minimized sidebar control) ===== */
+.dual-chatbot-sidebar-rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  background: linear-gradient(180deg, 
+    var(--dual-chatbot-sidebar-bg) 0%, 
+    color-mix(in srgb, var(--dual-chatbot-sidebar-bg) 95%, #000) 100%
+  );
+  border-right: 1px solid var(--dual-chatbot-border-subtle, rgba(255,255,255,0.1));
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+/* Rail visible only when minimized on desktop */
+.dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-sidebar-rail {
+  display: flex;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Rail Buttons mit Tooltips */
+.dual-chatbot-rail-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--dual-chatbot-sidebar-text);
+  opacity: 0.75;
+  transition: all .25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dual-chatbot-rail-btn:hover {
+  background: color-mix(in srgb, var(--dual-chatbot-sidebar-text) 15%, transparent);
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.dual-chatbot-rail-btn:active {
+  transform: scale(0.98);
+}
+
+/* Tooltip für Rail Buttons */
+.dual-chatbot-rail-btn[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--dual-chatbot-text);
+  color: var(--dual-chatbot-main-bg);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 1001;
+  pointer-events: none;
+  animation: tooltip-slide 0.2s ease;
+}
+
+@keyframes tooltip-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Rail Profile Section - zeige Profilbild ganz oben */
+.dual-chatbot-rail-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 6px 0;
+  margin-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--dual-chatbot-sidebar-text) 12%, transparent);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .3s ease .1s, transform .3s ease .1s;
+}
+
+.dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-rail-profile {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dual-chatbot-rail-profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.dual-chatbot-rail-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--dual-chatbot-sidebar-text) 25%, transparent);
+  object-fit: cover;
+  background: #fff;
+  transition: all .2s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.dual-chatbot-rail-profile-link:hover .dual-chatbot-rail-avatar {
+  border-color: var(--dual-chatbot-primary, #4a90e2);
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Tooltip für Rail Profile */
+.dual-chatbot-rail-profile-link[data-username]:hover::after {
+  content: attr(data-username);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--dual-chatbot-text);
+  color: var(--dual-chatbot-main-bg);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 1001;
+  pointer-events: none;
+  animation: tooltip-slide 0.2s ease;
+}
+
+.dual-chatbot-rail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-top: 4px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .3s ease .15s, transform .3s ease .15s;
+}
+
+.dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-rail-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dual-chatbot-rail-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .3s ease .2s, transform .3s ease .2s;
+}
+
+.dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-rail-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* In minimized mode, hide the normal sidebar profile section completely */
+.dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-profile {
+  display: none;
+}
+
+.dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-profile .dual-chatbot-sidebar-toggle {
+  pointer-events: auto !important;
+}
+
+.dual-chatbot-rail-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--dual-chatbot-sidebar-text, #fff);
+  opacity: 0.8;
+  transition: background .2s ease, opacity .2s ease;
+}
+
+.dual-chatbot-rail-btn:hover {
+  background: #2a2b32;
+  opacity: 1;
+}
+
+.dual-chatbot-rail-new .dual-chatbot-icon-mask {
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--dual-icon-plus) no-repeat center/contain;
+  mask: var(--dual-icon-plus) no-repeat center/contain;
+}
+
+.dual-chatbot-rail-search .dual-chatbot-icon-mask {
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--dual-icon-search) no-repeat center/contain;
+  mask: var(--dual-icon-search) no-repeat center/contain;
+}
+
+.dual-chatbot-rail-open .dual-chatbot-icon-mask {
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: var(--dual-chatbot-expand-icon) no-repeat center/22px 22px;
+  mask: var(--dual-chatbot-expand-icon) no-repeat center/22px 22px;
+}
+
+/* Sidebar toggle mask mapping */
+.dual-chatbot-sidebar-toggle .dual-chatbot-icon-mask{
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: var(--dual-chatbot-collapse-icon) no-repeat center/22px 22px;
+  mask: var(--dual-chatbot-collapse-icon) no-repeat center/22px 22px;
+}
+.dual-chatbot-fullscreen.dual-chatbot-minimized .dual-chatbot-sidebar-toggle .dual-chatbot-icon-mask{
+  -webkit-mask: var(--dual-chatbot-expand-icon) no-repeat center/22px 22px;
+  mask: var(--dual-chatbot-expand-icon) no-repeat center/22px 22px;
+}
+
+/* Search toggle mask mapping */
+.dual-chatbot-search-toggle .dual-chatbot-icon-mask{
+  width: 22px;
+  height: 22px;
+  background-color: currentColor;
+  -webkit-mask-image: var(--dual-icon-search);
+  mask-image: var(--dual-icon-search);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+/* Unified icon-only button sizing */
+.dual-chatbot-rename-btn,
+.dual-chatbot-delete-btn,
+.dual-chatbot-search-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dual-chatbot-rename-btn:hover,
+.dual-chatbot-delete-btn:hover,
+.dual-chatbot-search-toggle:hover { 
+  background: color-mix(in srgb, var(--dual-chatbot-sidebar-text) 8%, transparent); 
+}
+
+.dual-chatbot-rename-btn:focus-visible,
+.dual-chatbot-delete-btn:focus-visible,
+.dual-chatbot-search-toggle:focus-visible { outline: 2px solid var(--dcb-focus); outline-offset: 2px; }
+
+/* ======== Disclaimer Notice ======== */
+.dual-legal-note {
+  opacity: 0.8;
+  font-size: 0.85em;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  text-align: center;
+  line-height: 1.4;
+  color: var(--dual-chatbot-text, #333);
+  background: transparent;
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .dual-legal-note,
+.dual-chatbot-theme-dark .dual-legal-note {
+  color: var(--dual-chatbot-text-dark, rgba(255,255,255,0.8));
+}
+
+.dual-legal-note a {
+  color: var(--dual-chatbot-primary, #10a37f);
+  text-decoration: underline;
+  transition: opacity 0.2s;
+}
+
+.dual-legal-note a:hover,
+.dual-legal-note a:focus {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.dual-legal-note a:focus-visible {
+  outline: 2px solid var(--dcb-focus, var(--dual-chatbot-primary, #10a37f));
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .dual-legal-note {
+    font-size: 0.75em;
+    padding: 0.4rem 0.25rem;
+    margin-top: 0.25rem;
+  }
+}
+
+/* ===== Extra Small Mobile Devices (360px and below) ===== */
+@media (max-width: 360px) {
+  /* Optimize sidebar for very small screens (old devices, split-screen mode) */
+  .dual-chatbot-fullscreen {
+    --sidebar-slide-width: 90vw; /* Use more screen real estate */
+  }
+  
+  .dual-chatbot-fullscreen .dual-chatbot-sidebar {
+    max-width: none; /* Allow full 90vw usage */
+  }
+  
+  /* More compact sidebar elements */
+  .dual-chatbot-sidebar-header {
+    padding: 12px 16px 10px 16px;
+    font-size: 1rem;
+  }
+  
+  .dual-chatbot-profile {
+    padding: 16px 16px 12px 16px;
+  }
+  
+  .dual-chatbot-session-item {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  
+  /* Compact buttons and icons */
+  .dual-chatbot-btn {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+  
+  .dual-chatbot-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+}

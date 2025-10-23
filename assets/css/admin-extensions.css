@@ -1,0 +1,344 @@
+/**
+ * Dual Chatbot Admin Extensions - Styles
+ * CSS for Legal Links, FAQ Intelligence, and Retention & Compliance UI
+ * 
+ * @package DualChatbot
+ * @since 1.2.0
+ */
+
+/* ========================================================================
+   Legal Links Settings
+   ======================================================================== */
+
+.dcb-legal-links-settings .components-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s ease;
+}
+
+.dcb-legal-links-settings .components-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dcb-legal-links-settings .components-card-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.dcb-legal-links-settings .components-card-header p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 8px 0 0;
+}
+
+.dcb-legal-links-settings .components-radio-control {
+    margin-bottom: 16px;
+}
+
+.dcb-legal-links-settings .components-base-control {
+    margin-bottom: 12px;
+}
+
+/* ========================================================================
+   FAQ Intelligence Dashboard
+   ======================================================================== */
+
+.dcb-faq-intelligence {
+    padding: 0;
+}
+
+.dcb-faq-intelligence .components-card {
+    margin-bottom: 24px;
+}
+
+/* Metrics Cards */
+.dcb-faq-intelligence .components-card-body > div[style*="fontSize: 32px"] {
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+/* FAQ Table Styling */
+.dcb-faq-intelligence .wp-list-table {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dcb-faq-intelligence .wp-list-table th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #475569;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.dcb-faq-intelligence .wp-list-table td {
+    vertical-align: middle;
+    padding: 12px;
+}
+
+.dcb-faq-intelligence .wp-list-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Success Rate Badges */
+.dcb-faq-intelligence .wp-list-table td span[style*="borderRadius: 12px"] {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+}
+
+/* Action Buttons */
+.dcb-faq-intelligence .components-button-group {
+    gap: 12px;
+}
+
+/* ========================================================================
+   Retention & Compliance Dashboard
+   ======================================================================== */
+
+.dcb-retention-compliance {
+    padding: 0;
+}
+
+.dcb-retention-compliance .components-card {
+    margin-bottom: 24px;
+}
+
+/* Metrics Grid */
+.dcb-retention-compliance > div[style*="grid-template-columns"] {
+    grid-gap: 16px;
+}
+
+.dcb-retention-compliance .components-card-body > div[style*="fontSize: 32px"] {
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+/* Date Range Picker */
+.dcb-retention-compliance input[type="date"] {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.dcb-retention-compliance input[type="date"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Compliance Report */
+.dcb-retention-compliance .components-card-body > div[style*="backgroundColor: #f9fafb"] {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.dcb-retention-compliance h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.dcb-retention-compliance ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dcb-retention-compliance ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    color: #475569;
+}
+
+.dcb-retention-compliance ul li:last-child {
+    border-bottom: none;
+}
+
+/* Retention Table */
+.dcb-retention-compliance .wp-list-table {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dcb-retention-compliance .wp-list-table th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #475569;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.dcb-retention-compliance .wp-list-table td {
+    vertical-align: middle;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.dcb-retention-compliance .wp-list-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Placeholder Messages */
+.dcb-retention-compliance p[style*="color: #666"] {
+    background: #f8fafc;
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px dashed #cbd5e1;
+    text-align: center;
+    color: #64748b !important;
+    font-style: italic;
+}
+
+/* ========================================================================
+   Loading States
+   ======================================================================== */
+
+.dcb-faq-intelligence .components-spinner,
+.dcb-retention-compliance .components-spinner,
+.dcb-legal-links-settings .components-spinner {
+    margin: 0 auto;
+}
+
+/* ========================================================================
+   Notice Styles
+   ======================================================================== */
+
+.dcb-faq-intelligence .components-notice,
+.dcb-retention-compliance .components-notice,
+.dcb-legal-links-settings .components-notice {
+    margin-bottom: 24px;
+}
+
+/* ========================================================================
+   Responsive Design
+   ======================================================================== */
+
+@media (max-width: 782px) {
+    /* Stack metrics cards vertically on mobile */
+    .dcb-faq-intelligence > div[style*="grid-template-columns"],
+    .dcb-retention-compliance > div[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Stack date range inputs vertically */
+    .dcb-retention-compliance > div[style*="display: flex"][style*="gap: 12px"] {
+        flex-direction: column !important;
+    }
+    
+    /* Full-width tables */
+    .dcb-faq-intelligence .wp-list-table,
+    .dcb-retention-compliance .wp-list-table {
+        font-size: 13px;
+    }
+    
+    .dcb-faq-intelligence .wp-list-table th,
+    .dcb-retention-compliance .wp-list-table th {
+        padding: 8px;
+    }
+    
+    .dcb-faq-intelligence .wp-list-table td,
+    .dcb-retention-compliance .wp-list-table td {
+        padding: 8px;
+    }
+}
+
+/* ========================================================================
+   Accessibility Enhancements
+   ======================================================================== */
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .dcb-faq-intelligence .components-card,
+    .dcb-retention-compliance .components-card,
+    .dcb-legal-links-settings .components-card {
+        border-width: 2px;
+    }
+    
+    .dcb-retention-compliance input[type="date"] {
+        border-width: 2px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .dcb-legal-links-settings .components-card,
+    .dcb-retention-compliance input[type="date"] {
+        transition: none;
+    }
+}
+
+/* Focus Styles */
+.dcb-legal-links-settings .components-button:focus,
+.dcb-faq-intelligence .components-button:focus,
+.dcb-retention-compliance .components-button:focus {
+    box-shadow: 0 0 0 2px #667eea;
+    outline: none;
+}
+
+/* ========================================================================
+   Dark Mode Support (if added in future)
+   ======================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    .dcb-legal-links-settings .components-card-header h2,
+    .dcb-retention-compliance h3 {
+        color: #f1f5f9;
+    }
+    
+    .dcb-legal-links-settings .components-card-header p,
+    .dcb-retention-compliance ul li {
+        color: #cbd5e1;
+    }
+    
+    .dcb-faq-intelligence .wp-list-table,
+    .dcb-retention-compliance .wp-list-table {
+        border-color: #374151;
+    }
+    
+    .dcb-faq-intelligence .wp-list-table th,
+    .dcb-retention-compliance .wp-list-table th {
+        background: #1f2937;
+        color: #f3f4f6;
+        border-color: #374151;
+    }
+    
+    .dcb-faq-intelligence .wp-list-table tbody tr:hover,
+    .dcb-retention-compliance .wp-list-table tbody tr:hover {
+        background: #1f2937;
+    }
+    
+    .dcb-retention-compliance input[type="date"] {
+        background: #1f2937;
+        border-color: #374151;
+        color: #f3f4f6;
+    }
+}
+
+/* ========================================================================
+   Print Styles
+   ======================================================================== */
+
+@media print {
+    .dcb-legal-links-settings .components-button,
+    .dcb-faq-intelligence .components-button,
+    .dcb-retention-compliance .components-button {
+        display: none;
+    }
+    
+    .dcb-faq-intelligence .components-card,
+    .dcb-retention-compliance .components-card {
+        box-shadow: none;
+        border: 1px solid #e2e8f0;
+        page-break-inside: avoid;
+    }
+    
+    .dcb-retention-compliance .wp-list-table {
+        page-break-inside: avoid;
+    }
+}

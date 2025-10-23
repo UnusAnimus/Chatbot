@@ -1,0 +1,16 @@
+/.github export-ignore
+/tests export-ignore
+/node_modules export-ignore
+/scripts export-ignore
+/assets/js/src export-ignore
+/*.config.* export-ignore
+/*.lock export-ignore
+/rollup.config.js export-ignore
+/*.map export-ignore
+/.eslintrc* export-ignore
+/.vscode export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/composer.json export-ignore
+/composer.lock export-ignore
+

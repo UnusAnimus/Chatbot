@@ -1,0 +1,152 @@
+/**
+ * Cookie Consent Banner Styles
+ * DSGVO-compliant consent UI
+ */
+
+.dcb-consent-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999999;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    padding: 24px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+    animation: dcb-consent-slide-up 0.3s ease-out;
+}
+
+@keyframes dcb-consent-slide-up {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.dcb-consent-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dcb-consent-content h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.dcb-consent-content p {
+    margin: 0 0 20px 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.dcb-consent-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.dcb-consent-buttons button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dcb-consent-accept {
+    background: #10a37f;
+    color: #ffffff;
+}
+
+.dcb-consent-accept:hover,
+.dcb-consent-accept:focus {
+    background: #0e8f6f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 163, 127, 0.4);
+}
+
+.dcb-consent-necessary {
+    background: #4a5568;
+    color: #ffffff;
+}
+
+.dcb-consent-necessary:hover,
+.dcb-consent-necessary:focus {
+    background: #3a4558;
+}
+
+.dcb-consent-decline {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dcb-consent-decline:hover,
+.dcb-consent-decline:focus {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.dcb-consent-link {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.dcb-consent-link:hover,
+.dcb-consent-link:focus {
+    color: #ffffff;
+}
+
+/* Focus styles */
+.dcb-consent-buttons button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .dcb-consent-banner {
+        padding: 20px 16px;
+    }
+    
+    .dcb-consent-content h3 {
+        font-size: 1.1rem;
+    }
+    
+    .dcb-consent-content p {
+        font-size: 0.9rem;
+    }
+    
+    .dcb-consent-buttons {
+        flex-direction: column;
+    }
+    
+    .dcb-consent-buttons button {
+        width: 100%;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .dcb-consent-banner {
+        animation: none;
+    }
+    
+    .dcb-consent-buttons button {
+        transition: none;
+    }
+}

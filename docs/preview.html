@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual Chatbot Admin UI Preview</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f1;
+        }
+        .preview-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .preview-header {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .preview-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+        .preview-header p {
+            margin: 0;
+            color: #666;
+        }
+        .page-selector {
+            margin-bottom: 20px;
+        }
+        .page-selector button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .page-selector button.active {
+            background: #3b82f6;
+            color: #fff;
+            border-color: #3b82f6;
+        }
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <div class="preview-header">
+            <h1>Dual Chatbot Admin UI Preview</h1>
+            <p>This is a static preview of the new admin interface. In WordPress, this will be fully interactive.</p>
+        </div>
+
+        <div class="page-selector">
+            <button class="active" onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('settings')">Settings</button>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page-content active">
+            <div class="wrap dual-chatbot-dashboard-wrap">
+                <h1>Dual Chatbot Dashboard</h1>
+                
+                <div class="dcb-dashboard-grid">
+                    <!-- Status Card -->
+                    <div class="dcb-card">
+                        <div class="dcb-card-header">Status</div>
+                        <div class="dcb-card-content">
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">Plugin aktiviert</div>
+                                <div class="dcb-card-item-value dcb-status-enabled">Enabled</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">FAQ-Bot</div>
+                                <div class="dcb-card-item-value dcb-status-enabled">Enabled</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">Advisor-Bot</div>
+                                <div class="dcb-card-item-value dcb-status-disabled">Disabled</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">Max. Nachrichtenlänge</div>
+                                <div class="dcb-card-item-value">1000 Zeichen</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connections Card -->
+                    <div class="dcb-card">
+                        <div class="dcb-card-header">Verbindungen</div>
+                        <div class="dcb-card-content">
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">OpenAI Key</div>
+                                <div class="dcb-card-item-value dcb-status-set">Set</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">Whisper Key</div>
+                                <div class="dcb-card-item-value dcb-status-set">Set</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">RAG Service</div>
+                                <div class="dcb-card-item-value dcb-status-not-set">Not Set</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">RAG Endpoint</div>
+                                <div class="dcb-card-item-value dcb-status-not-set">Not Set</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Card -->
+                    <div class="dcb-card">
+                        <div class="dcb-card-header">Schnellaktionen</div>
+                        <div class="dcb-card-buttons">
+                            <button class="dcb-card-button dcb-card-button-primary">Zu den Settings</button>
+                            <button class="dcb-card-button">Dokumentation</button>
+                            <button class="dcb-card-button">Test-Chat öffnen</button>
+                        </div>
+                    </div>
+
+                    <!-- Usage / Statistics Card -->
+                    <div class="dcb-card">
+                        <div class="dcb-card-header">Nutzung / Statistiken</div>
+                        <div class="dcb-card-content">
+                            <div class="dcb-stats-notice">
+                                Statistiken werden angezeigt, wenn lokale Analytics aktiv sind. 
+                                <a href="#">Analytics-Einstellungen</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Knowledge Base Card -->
+                    <div class="dcb-card">
+                        <div class="dcb-card-header">Knowledge Base / Inhalte</div>
+                        <div class="dcb-card-content">
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">Anzahl Dokumente:</div>
+                                <div class="dcb-card-item-value">—</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">Letztes Update:</div>
+                                <div class="dcb-card-item-value">—</div>
+                            </div>
+                            <div class="dcb-card-buttons" style="margin-top: 16px;">
+                                <button class="dcb-card-button">Wissensbasis verwalten</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Health Card -->
+                    <div class="dcb-card">
+                        <div class="dcb-card-header">System Health</div>
+                        <div class="dcb-card-content">
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">WP Version:</div>
+                                <div class="dcb-card-item-value">6.8</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">PHP Version:</div>
+                                <div class="dcb-card-item-value">8.1</div>
+                            </div>
+                            <div class="dcb-card-item">
+                                <div class="dcb-card-item-label">REST erreichbar:</div>
+                                <div class="dcb-card-item-value dcb-health-ok">OK</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settings" class="page-content">
+            <div class="wrap dual-chatbot-settings-wrap">
+                <h1>Dual Chatbot Settings</h1>
+                
+                <div class="dcb-settings-search">
+                    <input type="text" placeholder="Search settings…">
+                </div>
+
+                <div class="dcb-settings-container">
+                    <!-- Left Sidebar -->
+                    <div class="dcb-settings-sidebar">
+                        <nav class="dcb-settings-nav">
+                            <a href="#general" class="dcb-settings-nav-item active">General Settings</a>
+                            <a href="#branding" class="dcb-settings-nav-item">Branding</a>
+                            <a href="#integrations" class="dcb-settings-nav-item">Integrations</a>
+                            <a href="#accounts" class="dcb-settings-nav-item">Accounts</a>
+                            <a href="#privacy" class="dcb-settings-nav-item">Privacy</a>
+                            <a href="#knowledge" class="dcb-settings-nav-item">Knowledge Defaults</a>
+                            <a href="#analytics" class="dcb-settings-nav-item">Analytics Settings</a>
+                            <a href="#analytics-dashboard" class="dcb-settings-nav-item">Analytics Dashboard</a>
+                            <a href="#developer" class="dcb-settings-nav-item">Developer / Tools</a>
+                        </nav>
+                    </div>
+
+                    <!-- Right Content Area -->
+                    <div class="dcb-settings-content">
+                        <!-- Site Settings Section -->
+                        <div class="dcb-settings-section">
+                            <div class="dcb-settings-section-header">Site Settings</div>
+                            <div class="dcb-settings-section-description">
+                                Configure basic plugin settings and bot activation.
+                            </div>
+                            
+                            <div class="dcb-form-field">
+                                <div class="dcb-form-checkbox">
+                                    <input type="checkbox" id="enable-plugin" checked>
+                                    <label for="enable-plugin">Enable Plugin Site-Wide</label>
+                                </div>
+                            </div>
+                            
+                            <div class="dcb-form-field">
+                                <div class="dcb-form-checkbox">
+                                    <input type="checkbox" id="enable-faq" checked>
+                                    <label for="enable-faq">Enable FAQ Bot</label>
+                                </div>
+                            </div>
+                            
+                            <div class="dcb-form-field">
+                                <div class="dcb-form-checkbox">
+                                    <input type="checkbox" id="enable-advisor">
+                                    <label for="enable-advisor">Enable Advisor Bot</label>
+                                </div>
+                            </div>
+                            
+                            <div class="dcb-form-grid">
+                                <div class="dcb-form-field">
+                                    <label class="dcb-form-label" for="max-message">Max Message Length</label>
+                                    <input type="number" id="max-message" class="dcb-form-input" value="1000" min="50" max="4000">
+                                    <div class="dcb-form-description">Range: 50-4000 characters</div>
+                                </div>
+                                
+                                <div class="dcb-form-field">
+                                    <label class="dcb-form-label" for="default-language">Default Language</label>
+                                    <select id="default-language" class="dcb-form-select">
+                                        <option value="de" selected>Deutsch</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Caching Section -->
+                        <div class="dcb-settings-section">
+                            <div class="dcb-settings-section-header">Caching</div>
+                            <div class="dcb-settings-section-description">
+                                Configure caching behavior for better performance.
+                            </div>
+                            
+                            <div class="dcb-form-field">
+                                <div class="dcb-form-checkbox">
+                                    <input type="checkbox" id="enable-caching">
+                                    <label for="enable-caching">Enable Query Caching</label>
+                                </div>
+                            </div>
+                            
+                            <div class="dcb-form-field">
+                                <label class="dcb-form-label" for="cache-ttl">Cache TTL (seconds)</label>
+                                <input type="number" id="cache-ttl" class="dcb-form-input" value="86400" placeholder="86400">
+                                <div class="dcb-form-description">Default: 86400 (24 hours)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active state from all buttons
+            document.querySelectorAll('.page-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Set active button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

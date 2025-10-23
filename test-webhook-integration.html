@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webhook Integration Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0066cc;
+            margin-top: 0;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 8px;
+        }
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-weight: 500;
+        }
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        .status-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+        button {
+            padding: 10px 20px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0052a3;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        .keyword-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .keyword-badge {
+            background: #e3f2fd;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔌 Webhook Integration Test</h1>
+
+    <div class="test-section">
+        <h2>1. Plugin-Status prüfen</h2>
+        <button onclick="checkPluginStatus()">Plugin-Status prüfen</button>
+        <div id="plugin-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Webhook-Modul prüfen</h2>
+        <button onclick="checkWebhookModule()">Webhook-Modul prüfen</button>
+        <div id="webhook-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. DualChatbotConfig prüfen</h2>
+        <button onclick="checkConfig()">Config prüfen</button>
+        <div id="config-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Keywords testen</h2>
+        <div class="keyword-list" id="keyword-list"></div>
+        <button onclick="testKeywords()">Keywords laden</button>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Manueller Formular-Test</h2>
+        <button onclick="showLeadForm()">Lead-Formular öffnen</button>
+        <button onclick="showEventForm()">Event-Formular öffnen</button>
+        <div id="manual-test-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>6. Interceptor testen</h2>
+        <input type="text" id="test-message" placeholder='z.B. "Ich brauche Kontakt"' style="width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #ddd; border-radius: 6px;">
+        <button onclick="testIntercept('faq')">FAQ Bot testen</button>
+        <button onclick="testIntercept('advisor')">Advisor Bot testen</button>
+        <div id="intercept-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>7. Asset-Loading prüfen</h2>
+        <button onclick="checkAssets()">Assets prüfen</button>
+        <div id="asset-status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📋 Browser Console</h2>
+        <p>Öffnen Sie die Browser Console (F12) für detaillierte Debug-Ausgaben.</p>
+        <button onclick="enableDebug()">Debug-Modus aktivieren</button>
+    </div>
+
+    <script>
+        function showStatus(elementId, type, message) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="status status-${type}">${message}</div>`;
+        }
+
+        function checkPluginStatus() {
+            const isDualChatbot = typeof window.DualChatbotConfig !== 'undefined';
+            
+            if (isDualChatbot) {
+                showStatus('plugin-status', 'success', 
+                    '✓ Dual Chatbot Plugin ist geladen!<br>' +
+                    '<code>DualChatbotConfig</code> gefunden.'
+                );
+                console.log('DualChatbotConfig:', window.DualChatbotConfig);
+            } else {
+                showStatus('plugin-status', 'error', 
+                    '✗ Dual Chatbot Plugin nicht gefunden!<br>' +
+                    'Bitte stellen Sie sicher, dass Sie auf einer WordPress-Seite mit aktiviertem Plugin sind.'
+                );
+            }
+        }
+
+        function checkWebhookModule() {
+            const isLoaded = typeof window.DualChatbotWebhooks !== 'undefined';
+            
+            if (isLoaded) {
+                const hasIntercept = typeof window.DualChatbotWebhooks.interceptMessage === 'function';
+                const hasLeadForm = typeof window.DualChatbotWebhooks.showLeadForm === 'function';
+                const hasEventForm = typeof window.DualChatbotWebhooks.showEventForm === 'function';
+                
+                if (hasIntercept && hasLeadForm && hasEventForm) {
+                    showStatus('webhook-status', 'success', 
+                        '✓ Webhook-Modul vollständig geladen!<br>' +
+                        '• <code>interceptMessage()</code> ✓<br>' +
+                        '• <code>showLeadForm()</code> ✓<br>' +
+                        '• <code>showEventForm()</code> ✓'
+                    );
+                    console.log('DualChatbotWebhooks:', window.DualChatbotWebhooks);
+                } else {
+                    showStatus('webhook-status', 'error', 
+                        '⚠ Webhook-Modul unvollständig!<br>' +
+                        '• interceptMessage: ' + (hasIntercept ? '✓' : '✗') + '<br>' +
+                        '• showLeadForm: ' + (hasLeadForm ? '✓' : '✗') + '<br>' +
+                        '• showEventForm: ' + (hasEventForm ? '✓' : '✗')
+                    );
+                }
+            } else {
+                showStatus('webhook-status', 'error', 
+                    '✗ Webhook-Modul nicht geladen!<br>' +
+                    '<code>chatbot-webhooks.js</code> wurde nicht gefunden.<br><br>' +
+                    '<strong>Lösung:</strong><br>' +
+                    '1. Browser Cache leeren (Strg+Shift+R)<br>' +
+                    '2. Prüfen: assets/js/chatbot-webhooks.js existiert<br>' +
+                    '3. WordPress Admin: Plugin neu aktivieren'
+                );
+            }
+        }
+
+        function checkConfig() {
+            if (typeof window.DualChatbotConfig === 'undefined') {
+                showStatus('config-status', 'error', '✗ DualChatbotConfig nicht verfügbar!');
+                return;
+            }
+
+            const config = window.DualChatbotConfig;
+            const hasNonce = !!config.nonce;
+            const hasRestUrl = !!config.restUrl;
+            const userId = config.userId || '0';
+
+            showStatus('config-status', 'info', 
+                '<strong>DualChatbotConfig:</strong><br>' +
+                '• Nonce: ' + (hasNonce ? '✓ Vorhanden' : '✗ Fehlt') + '<br>' +
+                '• REST URL: ' + (hasRestUrl ? '✓ ' + config.restUrl : '✗ Fehlt') + '<br>' +
+                '• User ID: ' + userId + (userId !== '0' ? ' (eingeloggt ✓)' : ' (nicht eingeloggt)') + '<br>' +
+                '• Debug: ' + (config.debugEnabled ? '✓ Aktiv' : '✗ Inaktiv')
+            );
+
+            console.log('Full DualChatbotConfig:', config);
+        }
+
+        function testKeywords() {
+            const leadKeywords = ['kontakt', 'beratung', 'mitglied werden', 'mitgliedschaft', 
+                                  'ansprechpartner', 'rückruf', 'anfragen', 'informationen anfordern'];
+            const eventKeywords = ['jahreshauptversammlung', 'jhv', 'veranstaltung', 'event', 
+                                   'anmelden', 'workshop', 'seminar', 'treffen'];
+
+            let html = '<h3>Lead Capture Keywords (FAQ Bot):</h3><div class="keyword-list">';
+            leadKeywords.forEach(kw => {
+                html += `<div class="keyword-badge">${kw}</div>`;
+            });
+            html += '</div><h3>Event Registration Keywords (Advisor Bot):</h3><div class="keyword-list">';
+            eventKeywords.forEach(kw => {
+                html += `<div class="keyword-badge">${kw}</div>`;
+            });
+            html += '</div>';
+
+            document.getElementById('keyword-list').innerHTML = html;
+        }
+
+        function showLeadForm() {
+            if (typeof window.DualChatbotWebhooks === 'undefined') {
+                showStatus('manual-test-status', 'error', '✗ Webhook-Modul nicht geladen!');
+                return;
+            }
+
+            try {
+                window.DualChatbotWebhooks.showLeadForm();
+                showStatus('manual-test-status', 'success', '✓ Lead-Formular sollte jetzt im Chatbot erscheinen!');
+            } catch (e) {
+                showStatus('manual-test-status', 'error', '✗ Fehler: ' + e.message);
+                console.error(e);
+            }
+        }
+
+        function showEventForm() {
+            if (typeof window.DualChatbotWebhooks === 'undefined') {
+                showStatus('manual-test-status', 'error', '✗ Webhook-Modul nicht geladen!');
+                return;
+            }
+
+            try {
+                window.DualChatbotWebhooks.showEventForm('Test Event 2025');
+                showStatus('manual-test-status', 'success', '✓ Event-Formular sollte jetzt im Chatbot erscheinen!');
+            } catch (e) {
+                showStatus('manual-test-status', 'error', '✗ Fehler: ' + e.message);
+                console.error(e);
+            }
+        }
+
+        function testIntercept(botType) {
+            const message = document.getElementById('test-message').value;
+            
+            if (!message) {
+                showStatus('intercept-status', 'error', '✗ Bitte geben Sie eine Test-Nachricht ein!');
+                return;
+            }
+
+            if (typeof window.DualChatbotWebhooks === 'undefined') {
+                showStatus('intercept-status', 'error', '✗ Webhook-Modul nicht geladen!');
+                return;
+            }
+
+            try {
+                const intercepted = window.DualChatbotWebhooks.interceptMessage(message, botType);
+                
+                if (intercepted) {
+                    showStatus('intercept-status', 'success', 
+                        `✓ Nachricht wurde abgefangen!<br>` +
+                        `Formular sollte im Chatbot erscheinen.<br>` +
+                        `<em>Nachricht: "${message}"</em><br>` +
+                        `<em>Bot-Typ: ${botType}</em>`
+                    );
+                } else {
+                    showStatus('intercept-status', 'info', 
+                        `ℹ Kein Keyword erkannt.<br>` +
+                        `Die Nachricht wird normal verarbeitet.<br>` +
+                        `<em>Nachricht: "${message}"</em><br>` +
+                        `<em>Bot-Typ: ${botType}</em>`
+                    );
+                }
+
+                console.log('Intercept Test:', { message, botType, intercepted });
+            } catch (e) {
+                showStatus('intercept-status', 'error', '✗ Fehler: ' + e.message);
+                console.error(e);
+            }
+        }
+
+        function checkAssets() {
+            const scripts = Array.from(document.scripts);
+            const styles = Array.from(document.styleSheets);
+
+            const webhookJS = scripts.find(s => s.src && s.src.includes('chatbot-webhooks.js'));
+            const webhookCSS = styles.find(s => s.href && s.href.includes('chatbot-webhooks.css'));
+            const chatbotJS = scripts.find(s => s.src && s.src.includes('chatbot.js'));
+            const chatbotCSS = styles.find(s => s.href && s.href.includes('chatbot.css'));
+
+            let html = '<strong>Geladene Assets:</strong><br>';
+            html += '• chatbot.js: ' + (chatbotJS ? `✓ ${chatbotJS.src}` : '✗ Nicht gefunden') + '<br>';
+            html += '• chatbot.css: ' + (chatbotCSS ? `✓ ${chatbotCSS.href}` : '✗ Nicht gefunden') + '<br>';
+            html += '• chatbot-webhooks.js: ' + (webhookJS ? `✓ ${webhookJS.src}` : '✗ Nicht gefunden') + '<br>';
+            html += '• chatbot-webhooks.css: ' + (webhookCSS ? `✓ ${webhookCSS.href}` : '✗ Nicht gefunden') + '<br>';
+
+            const allLoaded = webhookJS && webhookCSS && chatbotJS && chatbotCSS;
+            showStatus('asset-status', allLoaded ? 'success' : 'error', html);
+
+            console.log('Assets:', {
+                'chatbot.js': chatbotJS,
+                'chatbot.css': chatbotCSS,
+                'chatbot-webhooks.js': webhookJS,
+                'chatbot-webhooks.css': webhookCSS
+            });
+        }
+
+        function enableDebug() {
+            console.log('=== DUAL CHATBOT DEBUG INFO ===');
+            console.log('DualChatbotConfig:', window.DualChatbotConfig);
+            console.log('DualChatbotWebhooks:', window.DualChatbotWebhooks);
+            console.log('Chat Area:', document.querySelector('.dual-chatbot-chat-area'));
+            console.log('All Scripts:', Array.from(document.scripts).map(s => s.src));
+            console.log('All Stylesheets:', Array.from(document.styleSheets).map(s => s.href));
+            alert('Debug-Info wurde in die Console ausgegeben! (F12 öffnen)');
+        }
+
+        // Auto-run beim Laden
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log('[Test Page] Auto-checking plugin status...');
+                checkPluginStatus();
+                checkWebhookModule();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

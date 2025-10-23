@@ -1,0 +1,26 @@
+# Fix XAMPP MySQL max_allowed_packet
+
+## Location of my.ini:
+C:\xampp\mysql\bin\my.ini
+
+## What to add/change:
+
+[mysqld]
+max_allowed_packet = 64M
+
+[mysqldump]
+max_allowed_packet = 64M
+
+## Steps:
+
+1. Stop MySQL in XAMPP Control Panel
+2. Open C:\xampp\mysql\bin\my.ini in Notepad
+3. Find [mysqld] section
+4. Add or change: max_allowed_packet = 64M
+5. Save file
+6. Start MySQL in XAMPP Control Panel
+7. Verify in phpMyAdmin or this test script
+
+## Quick Test:
+Run this in browser:
+http://localhost/wordpress/wp-content/plugins/dual-chatbot-plugin-main/test-mysql-config.php

@@ -1,0 +1,577 @@
+/**
+ * Admin UI Responsive Styles
+ * Mobile-optimized navigation and layout enhancements
+ * 
+ * Breakpoints:
+ * - Mobile: < 768px (Native Select Dropdown for main navigation)
+ * - Mobile Small: < 600px (Horizontal Carousel for color themes)
+ * - Desktop: >= 768px (Sidebar navigation)
+ */
+
+/* ================================================
+   MOBILE TAB SELECTOR (Custom Dropdown)
+   ================================================ */
+
+/* Hide mobile selector on desktop */
+.dcb-mobile-tab-selector {
+    display: none !important;
+}
+
+/* Show mobile selector, hide desktop sidebar on mobile */
+@media (max-width: 767px) {
+    /* Show custom dropdown */
+    .dcb-mobile-tab-selector {
+        display: block !important;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    /* Hide desktop sidebar navigation */
+    .dcb-settings-sidebar {
+        display: none !important;
+    }
+    
+    /* Content takes full width */
+    .dcb-settings-container {
+        display: block !important;
+    }
+    
+    .dcb-settings-content {
+        max-width: 100% !important;
+    }
+    
+    /* Toggle Button Hover/Focus States */
+    .dcb-mobile-dropdown-toggle:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    
+    .dcb-mobile-dropdown-toggle:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    /* Dropdown Item Hover States */
+    .dcb-mobile-dropdown-item:hover {
+        background-color: #f8fafc !important;
+    }
+    
+    .dcb-mobile-dropdown-item.active:hover {
+        background-color: #dbeafe !important;
+    }
+    
+    .dcb-mobile-dropdown-item:last-child {
+        border-bottom: none;
+    }
+}
+
+/* Dropdown Slide Down Animation */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================
+   COLOR THEME CAROUSEL (Mobile < 600px)
+   ================================================ */
+
+/* Mobile: Horizontal scrollable carousel */
+@media (max-width: 599px) {
+    .dcb-theme-grid-desktop {
+        /* Override grid, use horizontal scroll */
+        display: flex !important;
+        grid-template-columns: none !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        gap: 12px;
+        padding: 4px 2px 12px 2px; /* Extra bottom padding for scrollbar */
+        margin: 0 -4px; /* Compensate padding */
+        -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+    }
+    
+    .dcb-theme-grid-desktop .dcb-theme-card {
+        /* Fixed width for carousel effect */
+        flex: 0 0 280px;
+        min-width: 280px;
+        max-width: 280px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+    }
+    
+    /* Show peek of next card */
+    .dcb-theme-grid-desktop .dcb-theme-card:first-child {
+        margin-left: 8px;
+    }
+    
+    .dcb-theme-grid-desktop .dcb-theme-card:last-child {
+        margin-right: 8px;
+    }
+    
+    /* Enhance scrollbar for mobile */
+    .dcb-theme-grid-desktop::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .dcb-theme-grid-desktop::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 3px;
+    }
+    
+    .dcb-theme-grid-desktop::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+    }
+    
+    .dcb-theme-grid-desktop::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+    
+    /* Add subtle fade indicators on sides */
+    .dcb-theme-grid-desktop::before,
+    .dcb-theme-grid-desktop::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 12px; /* Account for scrollbar */
+        width: 24px;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    .dcb-theme-grid-desktop::before {
+        left: 0;
+        background: linear-gradient(to right, rgba(255,255,255,0.9), transparent);
+    }
+    
+    .dcb-theme-grid-desktop::after {
+        right: 0;
+        background: linear-gradient(to left, rgba(255,255,255,0.9), transparent);
+    }
+    
+    /* Wrapper needs relative positioning for pseudo-elements */
+    .dcb-theme-grid-desktop {
+        position: relative;
+    }
+}
+
+/* ================================================
+   RESPONSIVE HEADER ADJUSTMENTS
+   ================================================ */
+
+@media (max-width: 767px) {
+    .dcb-settings-header {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    
+    .dcb-settings-header h1 {
+        font-size: 20px !important;
+        margin-bottom: 8px;
+    }
+    
+    .dcb-settings-search {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+}
+
+/* ================================================
+   MOBILE TOUCH OPTIMIZATIONS
+   ================================================ */
+
+@media (max-width: 767px) and (hover: none) {
+    /* Larger touch targets for mobile */
+    .dcb-mobile-dropdown-toggle {
+        min-height: 48px;
+        padding: 14px 44px 14px 18px;
+    }
+    
+    .dcb-mobile-dropdown-item {
+        min-height: 48px;
+        padding: 14px 18px;
+    }
+    
+    /* Remove hover effects on touch devices */
+    .dcb-theme-card:hover {
+        border-color: inherit !important;
+        background-color: inherit !important;
+    }
+    
+    /* Active state more prominent on touch */
+    .dcb-theme-card.active {
+        box-shadow: 0 2px 8px rgba(16, 163, 127, 0.2);
+    }
+}
+
+/* ================================================
+   FADE IN ANIMATION
+   ================================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================
+   REDUCED MOTION SUPPORT
+   ================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .dcb-mobile-tab-selector {
+        animation: none;
+    }
+    
+    .dcb-theme-grid-desktop {
+        scroll-behavior: auto;
+    }
+    
+    .dcb-mobile-dropdown-toggle .dashicons {
+        transition: none;
+    }
+    
+    .dcb-mobile-dropdown-panel {
+        animation: none;
+    }
+}
+
+/* ================================================
+   LANDSCAPE MODE OPTIMIZATIONS
+   ================================================ */
+
+@media (max-width: 767px) and (orientation: landscape) {
+    /* Compact spacing in landscape */
+    .dcb-mobile-tab-selector {
+        margin-bottom: 16px;
+    }
+    
+    .dcb-mobile-dropdown-toggle {
+        padding: 10px 40px 10px 14px;
+    }
+}
+
+/* ================================================
+   VERY SMALL SCREENS (< 400px)
+   ================================================ */
+
+@media (max-width: 399px) {
+    .dcb-theme-grid-desktop .dcb-theme-card {
+        flex: 0 0 240px;
+        min-width: 240px;
+        max-width: 240px;
+    }
+    
+    .dcb-mobile-dropdown-toggle {
+        font-size: 14px;
+        padding: 11px 38px 11px 14px;
+    }
+}
+
+/* ================================================
+   PHASE 1: CRITICAL RESPONSIVE FIXES
+   ================================================ */
+
+/* Header Search Bar - Stack on mobile */
+@media (max-width: 599px) {
+    .dcb-settings-search {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-top: 12px !important;
+    }
+}
+
+/* Branding Tab - Theme Selector Sidebar */
+@media (min-width: 768px) {
+    .dcb-theme-selector-sidebar {
+        flex: 0 0 200px !important;
+        min-width: 200px;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 767px) {
+    .dcb-theme-selector-sidebar {
+        flex: 1 1 100% !important;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .dcb-branding-flex-container {
+        flex-direction: column !important;
+    }
+}
+
+/* Branding Tab - Color Theme Grid: Override inline gridTemplateColumns */
+@media (min-width: 600px) {
+    .dcb-theme-grid-responsive {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+@media (max-width: 599px) {
+    .dcb-theme-grid-responsive {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Branding Tab - Main Layout (Text + Chat Preview) */
+@media (min-width: 768px) {
+    .dcb-branding-main-layout {
+        grid-template-columns: 1fr 420px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .dcb-branding-main-layout {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .dcb-branding-main-layout > * {
+        max-width: 100%;
+    }
+}
+
+/* Branding Tab - Live Preview Cards */
+@media (max-width: 599px) {
+    .dcb-branding-preview-container {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+    
+    .dcb-branding-preview-mockup {
+        max-width: 100% !important;
+    }
+}
+
+/* Knowledge Base & RAG - Toolbar Responsive */
+@media (max-width: 599px) {
+    .dcb-kb-toolbar,
+    .dcb-rag-toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    
+    .dcb-kb-toolbar > *,
+    .dcb-rag-toolbar > * {
+        flex: 1 1 100% !important;
+        width: 100%;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    
+    .dcb-kb-toolbar input,
+    .dcb-rag-toolbar input {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+    
+    .dcb-kb-toolbar button,
+    .dcb-rag-toolbar button {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+}
+
+/* KI-Modelle Sliders - Labels vertical on mobile */
+@media (max-width: 599px) {
+    .dcb-slider-with-label {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+    
+    .dcb-slider-with-label > span[style*="minWidth"] {
+        min-width: 0 !important;
+        width: 100% !important;
+        text-align: left !important;
+    }
+}
+
+/* API Integration Forms - Full width inputs on mobile */
+@media (max-width: 599px) {
+    .dcb-api-form input[type="text"],
+    .dcb-api-form input[type="password"],
+    .dcb-api-form input[type="url"] {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+/* Developer Tools - Diagnostic Grid responsive */
+@media (max-width: 599px) {
+    .dcb-diagnostic-results {
+        display: block !important;
+    }
+    
+    .dcb-diagnostic-results > div {
+        margin-bottom: 12px !important;
+    }
+}
+
+/* Ensure all images and iframes are constrained */
+@media (max-width: 767px) {
+    #section-branding img,
+    #section-branding iframe,
+    #section-branding .dual-chatbot-preview {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+}
+
+/* Generic 2-column grid responsive utility */
+.dcb-grid-2col-responsive {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 600px) {
+    .dcb-grid-2col-responsive {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+@media (max-width: 599px) {
+    .dcb-grid-2col-responsive {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Generic 3-column grid responsive utility */
+.dcb-grid-3col-responsive {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 900px) {
+    .dcb-grid-3col-responsive {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+    .dcb-grid-3col-responsive {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 599px) {
+    .dcb-grid-3col-responsive {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ================================================
+   SECTION CONTAINER STANDARDIZATION
+   Fixes horizontal scroll issues across all tabs
+   ================================================ */
+
+.dcb-section-container {
+    margin-top: -20px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;  /* Prevents horizontal scroll */
+}
+
+/* Analytics tab has no negative margin-top */
+#section-analytics.dcb-section-container {
+    margin-top: 0;
+}
+
+/* ================================================
+   SAVE BAR RESPONSIVE (Einstellungen speichern)
+   ================================================ */
+
+/* Desktop & Tablet: Buttons nebeneinander */
+@media (min-width: 600px) {
+    .dcb-save-bar-buttons {
+        flex-wrap: nowrap !important;
+    }
+    
+    .dcb-save-bar-buttons .components-button {
+        min-width: auto;
+        max-width: none;
+    }
+}
+
+/* Mobile: Buttons untereinander */
+@media (max-width: 599px) {
+    .dcb-save-bar-buttons {
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+    
+    .dcb-save-bar-buttons .components-button {
+        width: 100% !important;
+        max-width: 100% !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+}
+
+/* ================================================
+   RETENTION & COMPLIANCE TAB - PHASE 6
+   Fixes horizontal scroll on Samsung S21 FE
+   ================================================ */
+
+/* Report Generator Grid - Stack on mobile */
+@media (max-width: 767px) {
+    .dcb-report-generator-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+    
+    .dcb-report-generator-grid > div {
+        width: 100% !important;
+    }
+}
+
+/* Retention Table - Responsive columns */
+@media (max-width: 767px) {
+    .dcb-retention-table {
+        font-size: 13px !important;
+    }
+    
+    .dcb-retention-table th,
+    .dcb-retention-table td {
+        padding: 8px 4px !important;
+        word-break: break-word !important;
+    }
+    
+    /* Hide Rechtsgrundlage on tablet */
+    .dcb-retention-table th:nth-child(3),
+    .dcb-retention-table td:nth-child(3) {
+        display: none;
+    }
+}
+
+/* Mobile: Show only essential columns */
+@media (max-width: 599px) {
+    .dcb-retention-table {
+        font-size: 12px !important;
+    }
+    
+    /* Hide Frist column too on mobile */
+    .dcb-retention-table th:nth-child(2),
+    .dcb-retention-table td:nth-child(2) {
+        display: none;
+    }
+}

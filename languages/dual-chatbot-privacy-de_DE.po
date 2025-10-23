@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dual-chatbot-privacy\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2025-01-07 15:00+0100\n"
+"Last-Translator: KI Kraft <info@kikraft.at>\n"
+"Language-Team: German\n"
+
+# ============================================
+# MODERN PRIVACY & DSGVO TRANSLATIONS - 2025
+# ============================================
+
+# Main Privacy Settings
+msgid "Datenschutz & Rechtliches"
+msgstr "Datenschutz & Rechtliches"
+
+msgid "Verwalten Sie Datenschutzhinweise und rechtliche Disclaimer für Ihre Chatbots. Diese Texte werden Benutzern im Chat-Interface angezeigt."
+msgstr "Verwalten Sie Datenschutzhinweise und rechtliche Disclaimer für Ihre Chatbots. Diese Texte werden Benutzern im Chat-Interface angezeigt."
+
+# Privacy Notice Activation
+msgid "🔒 Datenschutz-Hinweise aktivieren"
+msgstr "🔒 Datenschutz-Hinweise aktivieren"
+
+msgid "Datenschutz-Hinweise im Chat anzeigen"
+msgstr "Datenschutz-Hinweise im Chat anzeigen"
+
+msgid "Wenn aktiviert, wird ein Datenschutz-Hinweis unter dem Chat-Eingabefeld angezeigt."
+msgstr "Wenn aktiviert, wird ein Datenschutz-Hinweis unter dem Chat-Eingabefeld angezeigt."
+
+# Main Privacy Notice
+msgid "📝 Haupt-Datenschutz-Hinweis"
+msgstr "📝 Haupt-Datenschutz-Hinweis"
+
+msgid "Text für Datenschutz-Hinweis"
+msgstr "Text für Datenschutz-Hinweis"
+
+msgid "z.B. \"Ihre Chat-Nachrichten werden verschlüsselt übertragen und nur für die Dauer der Konversation gespeichert.\""
+msgstr "z.B. \"Ihre Chat-Nachrichten werden verschlüsselt übertragen und nur für die Dauer der Konversation gespeichert.\""
+
+msgid "Dieser Text wird als Haupt-Datenschutz-Hinweis im Chat angezeigt. HTML-Tags wie <strong> und <a> sind erlaubt."
+msgstr "Dieser Text wird als Haupt-Datenschutz-Hinweis im Chat angezeigt. HTML-Tags wie <strong> und <a> sind erlaubt."
+
+msgid "💡 Tipp: Verwenden Sie klare, verständliche Sprache. Der Text sollte Nutzer über die Datenverarbeitung informieren und Vertrauen schaffen."
+msgstr "💡 Tipp: Verwenden Sie klare, verständliche Sprache. Der Text sollte Nutzer über die Datenverarbeitung informieren und Vertrauen schaffen."
+
+# Footer Notice
+msgid "📱 Kurzer Footer-Hinweis (Optional)"
+msgstr "📱 Kurzer Footer-Hinweis (Optional)"
+
+msgid "Kurzer Hinweistext für Chat-Footer"
+msgstr "Kurzer Hinweistext für Chat-Footer"
+
+msgid "z.B. \"Vertrauliche Gespräche - Daten werden sicher behandelt\""
+msgstr "z.B. \"Vertrauliche Gespräche - Daten werden sicher behandelt\""
+
+msgid "Kurzer, zusätzlicher Hinweis der im Chat-Footer angezeigt wird. Lassen Sie das Feld leer, um nur den Haupt-Hinweis zu verwenden."
+msgstr "Kurzer, zusätzlicher Hinweis der im Chat-Footer angezeigt wird. Lassen Sie das Feld leer, um nur den Haupt-Hinweis zu verwenden."
+
+# DSGVO Data Retention
+msgid "⏰ DSGVO-konforme Datenaufbewahrung"
+msgstr "⏰ DSGVO-konforme Datenaufbewahrung"
+
+msgid "Vereinsmitglieder (Tage)"
+msgstr "Vereinsmitglieder (Tage)"
+
+msgid "Standard: 210 Tage (7 Monate)"
+msgstr "Standard: 210 Tage (7 Monate)"
+
+msgid "Gäste/Nicht-Mitglieder (Tage)"
+msgstr "Gäste/Nicht-Mitglieder (Tage)"
+
+msgid "Standard: 30 Tage (1 Monat)"
+msgstr "Standard: 30 Tage (1 Monat)"
+
+msgid "Automatische Datenlöschung aktivieren"
+msgstr "Automatische Datenlöschung aktivieren"
+
+msgid "Wenn aktiviert, werden Chat-Daten automatisch nach Ablauf der Aufbewahrungszeit gelöscht."
+msgstr "Wenn aktiviert, werden Chat-Daten automatisch nach Ablauf der Aufbewahrungszeit gelöscht."
+
+msgid "⚠️ Automatische Datenlöschung ist deaktiviert. Chat-Daten werden unbegrenzt gespeichert."
+msgstr "⚠️ Automatische Datenlöschung ist deaktiviert. Chat-Daten werden unbegrenzt gespeichert."
+
+# Analytics Settings
+msgid "📊 Analytics & Datensammlung"
+msgstr "📊 Analytics & Datensammlung"
+
+msgid "Lokale Analytics deaktivieren"
+msgstr "Lokale Analytics deaktivieren"
+
+msgid "Wenn aktiviert, werden keine Nutzungsstatistiken gesammelt. Das Analytics-Dashboard zeigt dann keine Daten an."
+msgstr "Wenn aktiviert, werden keine Nutzungsstatistiken gesammelt. Das Analytics-Dashboard zeigt dann keine Daten an."
+
+msgid "ℹ️ Analytics sind deaktiviert. Nutzungsstatistiken werden nicht erfasst und das Analytics-Dashboard zeigt keine Daten an."
+msgstr "ℹ️ Analytics sind deaktiviert. Nutzungsstatistiken werden nicht erfasst und das Analytics-Dashboard zeigt keine Daten an."
+
+# Compliance Status & Tools
+msgid "✅ Compliance-Status & Verwaltung"
+msgstr "✅ Compliance-Status & Verwaltung"
+
+msgid "Gespeicherte Daten:"
+msgstr "Gespeicherte Daten:"
+
+msgid "Vereinsmitglieder: "
+msgstr "Vereinsmitglieder: "
+
+msgid " Einträge"
+msgstr " Einträge"
+
+msgid "Gäste: "
+msgstr "Gäste: "
+
+msgid "Compliance-Status:"
+msgstr "Compliance-Status:"
+
+msgid "🗑️ Jetzt bereinigen"
+msgstr "🗑️ Jetzt bereinigen"
+
+msgid "Wird ausgeführt..."
+msgstr "Wird ausgeführt..."
+
+msgid "Letzte Bereinigung: "
+msgstr "Letzte Bereinigung: "
+
+msgid "Noch keine Bereinigung durchgeführt"
+msgstr "Noch keine Bereinigung durchgeführt"
+
+# Preview
+msgid "✅ Vorschau: So wird es im Chat angezeigt"
+msgstr "✅ Vorschau: So wird es im Chat angezeigt"
+
+msgid "Datenschutzerklärung"
+msgstr "Datenschutzerklärung"
+
+# DSGVO API Messages
+msgid "Wirklich alle abgelaufenen Daten jetzt löschen? Dies kann nicht rückgängig gemacht werden."
+msgstr "Wirklich alle abgelaufenen Daten jetzt löschen? Dies kann nicht rückgängig gemacht werden."
+
+msgid "Datenbereinigung erfolgreich durchgeführt!"
+msgstr "Datenbereinigung erfolgreich durchgeführt!"
+
+msgid "Fehler bei der Datenbereinigung: "
+msgstr "Fehler bei der Datenbereinigung: "
+
+msgid "Datenbereinigung fehlgeschlagen: "
+msgstr "Datenbereinigung fehlgeschlagen: "
+
+msgid "Keine Daten für diesen Benutzer gefunden."
+msgstr "Keine Daten für diesen Benutzer gefunden."
+
+msgid "Datenexport für %s erfolgreich erstellt."
+msgstr "Datenexport für %s erfolgreich erstellt."
+
+msgid "Datenexport fehlgeschlagen: "
+msgstr "Datenexport fehlgeschlagen: "
+
+msgid "Bestätigung erforderlich für Datenlöschung."
+msgstr "Bestätigung erforderlich für Datenlöschung."
+
+msgid "Alle Daten für %s wurden erfolgreich gelöscht."
+msgstr "Alle Daten für %s wurden erfolgreich gelöscht."
+
+msgid "Datenlöschung fehlgeschlagen oder keine Daten gefunden."
+msgstr "Datenlöschung fehlgeschlagen oder keine Daten gefunden."
+
+msgid "Datenlöschung fehlgeschlagen: "
+msgstr "Datenlöschung fehlgeschlagen: "
+
+msgid "Datenbereinigung erfolgreich durchgeführt."
+msgstr "Datenbereinigung erfolgreich durchgeführt."
+
+# ============================================
+# AUSTRIAN LEGAL COMPLIANCE HELP TEXTS
+# ============================================
+
+msgid "🇦🇹 Österreichische Datenschutz-Hinweise"
+msgstr "🇦🇹 Österreichische Datenschutz-Hinweise"
+
+msgid "Standardtext für österreichische Vereins-Website (DSGVO-konform):"
+msgstr "Standardtext für österreichische Vereins-Website (DSGVO-konform):"
+
+msgid "Ihre Chat-Nachrichten werden verschlüsselt übertragen und entsprechend den österreichischen Datenschutzbestimmungen (DSGVO) verarbeitet. Als Vereinsmitglied werden Ihre Daten für 7 Monate, als Gast für 30 Tage gespeichert."
+msgstr "Ihre Chat-Nachrichten werden verschlüsselt übertragen und entsprechend den österreichischen Datenschutzbestimmungen (DSGVO) verarbeitet. Als Vereinsmitglied werden Ihre Daten für 7 Monate, als Gast für 30 Tage gespeichert."
+
+msgid "Rechtssicherheit: Diese Einstellungen entsprechen den aktuellen österreichischen DSGVO-Anforderungen für Vereine (Stand 2025)."
+msgstr "Rechtssicherheit: Diese Einstellungen entsprechen den aktuellen österreichischen DSGVO-Anforderungen für Vereine (Stand 2025)."
+
+# ============================================
+# FRONTEND CHAT TEXTS - German
+# ============================================
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Senden"
+msgstr "Senden"
+
+msgid "Schließen"
+msgstr "Schließen"
+
+msgid "Minimieren"
+msgstr "Minimieren"
+
+msgid "Mikrofon"
+msgstr "Mikrofon"
+
+msgid "Stopp"
+msgstr "Stopp"
+
+msgid "Übernehmen"
+msgstr "Übernehmen"
+
+msgid "Abbrechen"
+msgstr "Abbrechen"
+
+msgid "Chatverlauf"
+msgstr "Chatverlauf"
+
+msgid "Förderverband Chat"
+msgstr "Förderverband Chat"
+
+msgid "Hallo! Wie können wir Ihnen heute helfen?"
+msgstr "Hallo! Wie können wir Ihnen heute helfen?"

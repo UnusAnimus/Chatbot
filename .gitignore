@@ -1,0 +1,14 @@
+# Ignore Composer vendor directory
+/vendor/
+
+# Ignore Node.js modules
+node_modules/
+
+# Ignore build artifacts
+/dist/
+
+# Ignore backup files
+*.backup
+
+# Ignore test cache
+.phpunit.result.cache
